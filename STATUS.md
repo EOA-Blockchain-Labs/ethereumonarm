@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-11-30 13:15:43 UTC_
+_Last updated: 2026-12-01 20:43:52 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-11-30 13:15:43 UTC_
 ## Summary
 
 - Total packages checked: **37**
-- ✅ Up-to-date: **19** (51.4%)
-- ❌ Outdated: **17** (45.9%)
+- ✅ Up-to-date: **21** (56.8%)
+- ❌ Outdated: **15** (40.5%)
 - ❓ N/A: **1** (2.7%)
 
 ## Infra
@@ -43,21 +43,21 @@ _Last updated: 2026-11-30 13:15:43 UTC_
 | :------- | :------------------ | :----------------------- | :------: |
 | `grandine` | `2.0.6` ([grandinetech/grandine](https://github.com/grandinetech/grandine)) | `2.0.6` | ✅ Up-to-date |
 | `lighthouse` | `8.3.3` ([sigp/lighthouse](https://github.com/sigp/lighthouse)) | `8.3.3` | ✅ Up-to-date |
-| `lodestar` | `2.0.0` ([ChainSafe/lodestar](https://github.com/ChainSafe/lodestar)) | `1.51.0` | ❌ Outdated |
-| `nimbus` | `26.10.2` ([status-im/nimbus-eth2](https://github.com/status-im/nimbus-eth2)) | `26.10.2` | ✅ Up-to-date |
+| `lodestar` | `2.0.0` ([ChainSafe/lodestar](https://github.com/ChainSafe/lodestar)) | `2.0.0` | ✅ Up-to-date |
+| `nimbus` | `26.11.2` ([status-im/nimbus-eth2](https://github.com/status-im/nimbus-eth2)) | `26.10.2` | ❌ Outdated |
 | `prysm` | `7.3.2` ([prysmaticlabs/prysm](https://github.com/prysmaticlabs/prysm)) | `7.3.2` | ✅ Up-to-date |
-| `teku` | `26.11.0` ([ConsenSys/teku](https://github.com/ConsenSys/teku)) | `26.10.3` | ❌ Outdated |
+| `teku` | `26.11.1` ([ConsenSys/teku](https://github.com/ConsenSys/teku)) | `26.11.0` | ❌ Outdated |
 
 ## Layer 1 Execution
 
 | Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
 | :------- | :------------------ | :----------------------- | :------: |
-| `besu` | `26.11.3` ([hyperledger/besu](https://github.com/hyperledger/besu)) | `26.11.2` | ❌ Outdated |
+| `besu` | `26.11.3` ([hyperledger/besu](https://github.com/hyperledger/besu)) | `26.11.3` | ✅ Up-to-date |
 | `erigon` | `3.8.2` ([ledgerwatch/erigon](https://github.com/ledgerwatch/erigon)) | `3.8.2` | ✅ Up-to-date |
-| `ethrex` | `33.0.0` ([lambdaclass/ethrex](https://github.com/lambdaclass/ethrex)) | `32.0.0` | ❌ Outdated |
+| `ethrex` | `33.0.0` ([lambdaclass/ethrex](https://github.com/lambdaclass/ethrex)) | `33.0.0` | ✅ Up-to-date |
 | `geth` | `1.17.10` ([ethereum/go-ethereum](https://github.com/ethereum/go-ethereum)) | `1.17.10` | ✅ Up-to-date |
 | `nethermind` | `2.2.2` ([NethermindEth/nethermind](https://github.com/NethermindEth/nethermind)) | `2.2.2` | ✅ Up-to-date |
-| `nimbus-ec` | `0.4.4` ([status-im/nimbus-eth1](https://github.com/status-im/nimbus-eth1)) | `0.3.0` | ❌ Outdated |
+| `nimbus-ec` | `0.4.5` ([status-im/nimbus-eth1](https://github.com/status-im/nimbus-eth1)) | `0.3.0` | ❌ Outdated |
 | `reth` | `2.11.0` ([paradigmxyz/reth](https://github.com/paradigmxyz/reth)) | `2.11.0` | ✅ Up-to-date |
 
 ## Layer 1 Light Clients
@@ -74,7 +74,7 @@ _Last updated: 2026-11-30 13:15:43 UTC_
 | `fuel-network` | `0.48.4` ([FuelLabs/fuel-core](https://github.com/FuelLabs/fuel-core)) | `0.48.3` | ❌ Outdated |
 | `optimism-op-challenger` | `1.12.0` ([ethereum-optimism/optimism#op-challenger](https://github.com/ethereum-optimism/optimism#op-challenger)) | `1.9.3` | ❌ Outdated |
 | `optimism-op-geth` | `1.101702.3` ([ethereum-optimism/op-geth](https://github.com/ethereum-optimism/op-geth)) | `1.101702.3` | ✅ Up-to-date |
-| `optimism-op-node` | `1.21.0` ([ethereum-optimism/optimism#op-node](https://github.com/ethereum-optimism/optimism#op-node)) | `1.19.0` | ❌ Outdated |
+| `optimism-op-node` | `1.22.0` ([ethereum-optimism/optimism#op-node](https://github.com/ethereum-optimism/optimism#op-node)) | `1.19.0` | ❌ Outdated |
 | `optimism-op-reth` | `2.11.0` ([paradigmxyz/reth](https://github.com/paradigmxyz/reth)) | `1.10.2` | ❌ Outdated |
 | `starknet-juno` | `0.17.1` ([NethermindEth/juno](https://github.com/NethermindEth/juno)) | `0.16.6` | ❌ Outdated |
 | `starknet-madara` | `N/A` ([madara-alliance/madara](https://github.com/madara-alliance/madara)) | `0.10.2` | ❓ N/A |

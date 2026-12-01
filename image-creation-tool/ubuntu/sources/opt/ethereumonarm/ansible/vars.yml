@@ -192,6 +192,16 @@ devices:
     pattern: "Phecda"
     hostname_seed: "opi6plus"
 
+  radxadragonq8b:
+    # Qualcomm sc8280xp family (/etc/armbian-release: BOARD=radxa-dragon-q8b,
+    # BOARD_NAME="Dragon Q8B"). Confirmed on a real unit: UEFI/DMI is present and product_name
+    # reports "Radxa Dragon Q8B" (bios_vendor is "Qualcomm Technologies, Inc.", so detected_model
+    # becomes "Qualcomm Technologies, Inc. Radxa Dragon Q8B" when the fields are combined).
+    # "Dragon Q8B" is a substring of that, of Armbian's BOARD_NAME, and of a device-tree model
+    # if one is ever exposed, so it matches whichever source supplies detected_model.
+    pattern: "Dragon Q8B"
+    hostname_seed: "dragon-q8b"
+
   nanopct6:
     pattern: "NanoPC-T6"
     hostname_seed: "nanopct6"

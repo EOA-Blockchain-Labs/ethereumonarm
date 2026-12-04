@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-03 01:54:01 UTC_
+_Last updated: 2026-12-04 04:02:47 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-03 01:54:01 UTC_
 ## Summary
 
 - Total packages checked: **37**
-- ✅ Up-to-date: **23** (62.2%)
-- ❌ Outdated: **13** (35.1%)
+- ✅ Up-to-date: **22** (59.5%)
+- ❌ Outdated: **14** (37.8%)
 - ❓ N/A: **1** (2.7%)
 
 ## Infra
@@ -55,7 +55,7 @@ _Last updated: 2026-12-03 01:54:01 UTC_
 | `besu` | `26.11.3` ([hyperledger/besu](https://github.com/hyperledger/besu)) | `26.11.3` | ✅ Up-to-date |
 | `erigon` | `3.8.3` ([ledgerwatch/erigon](https://github.com/ledgerwatch/erigon)) | `3.8.3` | ✅ Up-to-date |
 | `ethrex` | `33.0.0` ([lambdaclass/ethrex](https://github.com/lambdaclass/ethrex)) | `33.0.0` | ✅ Up-to-date |
-| `geth` | `1.17.10` ([ethereum/go-ethereum](https://github.com/ethereum/go-ethereum)) | `1.17.10` | ✅ Up-to-date |
+| `geth` | `1.17.11` ([ethereum/go-ethereum](https://github.com/ethereum/go-ethereum)) | `1.17.10` | ❌ Outdated |
 | `nethermind` | `2.3.0` ([NethermindEth/nethermind](https://github.com/NethermindEth/nethermind)) | `2.3.0` | ✅ Up-to-date |
 | `nimbus-ec` | `0.4.5` ([status-im/nimbus-eth1](https://github.com/status-im/nimbus-eth1)) | `0.3.0` | ❌ Outdated |
 | `reth` | `2.11.0` ([paradigmxyz/reth](https://github.com/paradigmxyz/reth)) | `2.11.0` | ✅ Up-to-date |

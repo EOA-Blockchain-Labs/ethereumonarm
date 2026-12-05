@@ -2,7 +2,7 @@
 # Ethereum on ARM — Production Packaging Makefile (commit-boost)
 # ----------------------------------------------------------------------
 # Builds .deb and .rpm packages for ARM systems using FPM.
-# - Downloads the latest upstream commit-boost-pbs binary from GitHub
+# - Downloads the latest upstream commit-boost binary (unified CLI/PBS/Signer since v0.10.0) from GitHub
 # - Stages files into ./sources/usr/bin
 # - Applies EOA packaging standards and metadata
 # ======================================================================
@@ -63,12 +63,13 @@ CB_TAG_V := $(shell curl -s https://api.github.com/repos/Commit-Boost/commit-boo
 # Get the version without "v" (e.g., 0.9.2)
 CB_VERSION := $(shell echo "$(CB_TAG_V)" | tr -d "v")
 
-# Filename format: commit-boost-pbs-v0.9.2-linux_arm64.tar.gz
-CB_TARBALL := commit-boost-pbs-$(CB_TAG_V)-linux_$(PKG_ARCH).tar.gz
+# Since v0.10.0 the CLI, PBS and Signer are one "commit-boost" binary (run as "commit-boost pbs").
+# Filename format: commit-boost-v0.11.1-linux_arm64.tar.gz
+CB_TARBALL := commit-boost-$(CB_TAG_V)-linux_$(PKG_ARCH).tar.gz
 CB_URL     := https://github.com/Commit-Boost/commit-boost-client/releases/download/$(CB_TAG_V)/$(CB_TARBALL)
 
 # SHA256 checksum extracted from GitHub API asset digest field
-CB_SHA256 := $(shell curl -s https://api.github.com/repos/Commit-Boost/commit-boost-client/releases/latest | jq -r '.assets[] | select(.name == "$(CB_TARBALL)") | .digest' | sed 's/sha256://')
+CB_SHA256 := $(shell curl -s https://api.github.com/repos/Commit-Boost/commit-boost-client/releases/latest | jq -r '.assets[]? | select(.name == "$(CB_TARBALL)") | .digest' | sed 's/sha256://')
 
 PKG_DEB      := $(OUTPUTDIR)/$(PKG_NAME)_$(CB_VERSION)-$(PKG_RELEASE)_$(PKG_ARCH).deb
 PKG_RPM      := $(OUTPUTDIR)/$(PKG_NAME)-$(CB_VERSION)-$(PKG_RELEASE).$(PKG_ARCH_RPM).rpm
@@ -132,12 +133,12 @@ prepare: ## Download latest commit-boost and stage into $(SOURCESDIR)/usr/bin
 	mkdir -p .build $(SOURCESDIR)/usr/bin
 	wget -q -O ".build/$(CB_TARBALL)" "$(CB_URL)" || { echo "❌ Download failed: $(CB_URL)"; exit 1; };
 	@echo "🔐 Verifying SHA256..."
+	if [[ -z "$(CB_SHA256)" ]]; then echo "❌ No SHA256 digest found for $(CB_TARBALL) in the GitHub API."; exit 1; fi
 	@echo "$(CB_SHA256)  .build/$(CB_TARBALL)" | sha256sum -c - || { echo "❌ SHA256 verification FAILED!"; rm -f ".build/$(CB_TARBALL)"; exit 1; };
-	
+
 	@echo "📦 Extracting binary..."
 	tar -xzf ".build/$(CB_TARBALL)" -C .build/
-	# Move and rename to commit-boost
-	mv .build/commit-boost-pbs $(SOURCESDIR)/usr/bin/commit-boost
+	mv .build/commit-boost $(SOURCESDIR)/usr/bin/commit-boost
 	chmod 0755 "$(SOURCESDIR)/usr/bin/commit-boost"
 	@echo "✅ Binary downloaded and verified at $(SOURCESDIR)/usr/bin/commit-boost"
 

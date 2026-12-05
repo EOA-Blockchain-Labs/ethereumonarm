@@ -16,10 +16,10 @@
         "status-im/nimbus-eth1": "nimbus-ec",
         "paradigmxyz/reth": "reth"
     },
-    "Layer 1 Light Clients": {
+    "_Layer 1 Light Clients": {
         "a16z/helios": "helios"
     },
-    "Layer 2": {
+    "_Layer 2": {
         "OffchainLabs/nitro": "arbitrum-nitro",
         "FuelLabs/fuel-core": "fuel-network",
         "ethereum-optimism/op-geth": "optimism-op-geth",

@@ -11,6 +11,8 @@
 #   -c <file>      Path to packages.json configuration file (default: ./packages.json).
 #   -h             Show help.
 #
+# Groups whose name starts with "_" in packages.json are disabled (kept for later, not checked).
+#
 # Environment:
 #   GITHUB_TOKEN    Used if -t is not provided.
 #   PACKAGES_URL    Optional. If set, reads this APT Packages index (.gz or plain) to determine latest repo versions.
@@ -175,8 +177,8 @@ http_get() {
     ((++retry_count))
     # Exponential backoff: 0.5s, 1s, 2s, capped at max_backoff
     local backoff
-    backoff=$(awk -v base="${RATE_LIMIT_SLEEP}" -v exp="$retry_count" -v max="$max_backoff" \
-      'BEGIN { val = base * (2 ^ (exp - 1)); print (val > max ? max : val) }')
+    backoff=$(awk -v base="${RATE_LIMIT_SLEEP}" -v attempt="$retry_count" -v max="$max_backoff" \
+      'BEGIN { val = base * (2 ^ (attempt - 1)); print (val > max ? max : val) }')
     log_verbose "HTTP $http_code from $url - Retry $retry_count/$max_retries (backoff: ${backoff}s)"
     sleep "$backoff"
   done
@@ -547,7 +549,7 @@ generate_markdown() {
   # But the results file is just lines. We can read the JSON keys and then grep the results for each group.
 
   local groups
-  groups="$(jq -r 'keys[]' "$PACKAGES_JSON")"
+  groups="$(jq -r 'keys[] | select(startswith("_") | not)' "$PACKAGES_JSON")"
 
   local IFS=$'\n'
   for group_name in $groups; do
@@ -603,7 +605,7 @@ main() {
 
   # Get groups from JSON
   local groups
-  groups="$(jq -r 'keys[]' "$PACKAGES_JSON")"
+  groups="$(jq -r 'keys[] | select(startswith("_") | not)' "$PACKAGES_JSON")"
 
   local IFS=$'\n'
   for group in $groups; do

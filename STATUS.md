@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-04 04:02:47 UTC_
+_Last updated: 2026-12-05 11:41:42 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-04 04:02:47 UTC_
 ## Summary
 
 - Total packages checked: **37**
-- ✅ Up-to-date: **22** (59.5%)
-- ❌ Outdated: **14** (37.8%)
+- ✅ Up-to-date: **21** (56.8%)
+- ❌ Outdated: **15** (40.5%)
 - ❓ N/A: **1** (2.7%)
 
 ## Infra
@@ -45,7 +45,7 @@ _Last updated: 2026-12-04 04:02:47 UTC_
 | `lighthouse` | `8.3.3` ([sigp/lighthouse](https://github.com/sigp/lighthouse)) | `8.3.3` | ✅ Up-to-date |
 | `lodestar` | `2.0.0` ([ChainSafe/lodestar](https://github.com/ChainSafe/lodestar)) | `2.0.0` | ✅ Up-to-date |
 | `nimbus` | `26.11.2` ([status-im/nimbus-eth2](https://github.com/status-im/nimbus-eth2)) | `26.11.2` | ✅ Up-to-date |
-| `prysm` | `7.3.2` ([prysmaticlabs/prysm](https://github.com/prysmaticlabs/prysm)) | `7.3.2` | ✅ Up-to-date |
+| `prysm` | `7.3.3` ([prysmaticlabs/prysm](https://github.com/prysmaticlabs/prysm)) | `7.3.2` | ❌ Outdated |
 | `teku` | `26.11.1` ([ConsenSys/teku](https://github.com/ConsenSys/teku)) | `26.11.1` | ✅ Up-to-date |
 
 ## Layer 1 Execution

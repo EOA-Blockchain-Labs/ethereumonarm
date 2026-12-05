@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-05 11:41:42 UTC_
+_Last updated: 2026-12-05 19:34:15 UTC_
 
 ## What this report compares
 
@@ -15,16 +15,16 @@ _Last updated: 2026-12-05 11:41:42 UTC_
 
 ## Summary
 
-- Total packages checked: **37**
-- ✅ Up-to-date: **21** (56.8%)
-- ❌ Outdated: **15** (40.5%)
-- ❓ N/A: **1** (2.7%)
+- Total packages checked: **27**
+- ✅ Up-to-date: **24** (88.9%)
+- ❌ Outdated: **3** (11.1%)
+- ❓ N/A: **0** (0.0%)
 
 ## Infra
 
 | Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
 | :------- | :------------------ | :----------------------- | :------: |
-| `commit-boost` | `0.11.1` ([Commit-Boost/commit-boost-client](https://github.com/Commit-Boost/commit-boost-client)) | `0.9.6` | ❌ Outdated |
+| `commit-boost` | `0.11.1` ([Commit-Boost/commit-boost-client](https://github.com/Commit-Boost/commit-boost-client)) | `0.11.1` | ✅ Up-to-date |
 | `dirk` | `1.2.1` ([attestantio/dirk](https://github.com/attestantio/dirk)) | `1.2.1` | ✅ Up-to-date |
 | `dvt-anchor` | `1.4.1` ([sigp/anchor](https://github.com/sigp/anchor)) | `1.4.1` | ✅ Up-to-date |
 | `dvt-obol` | `1.11.4` ([ObolNetwork/charon](https://github.com/ObolNetwork/charon)) | `1.11.4` | ✅ Up-to-date |
@@ -45,7 +45,7 @@ _Last updated: 2026-12-05 11:41:42 UTC_
 | `lighthouse` | `8.3.3` ([sigp/lighthouse](https://github.com/sigp/lighthouse)) | `8.3.3` | ✅ Up-to-date |
 | `lodestar` | `2.0.0` ([ChainSafe/lodestar](https://github.com/ChainSafe/lodestar)) | `2.0.0` | ✅ Up-to-date |
 | `nimbus` | `26.11.2` ([status-im/nimbus-eth2](https://github.com/status-im/nimbus-eth2)) | `26.11.2` | ✅ Up-to-date |
-| `prysm` | `7.3.3` ([prysmaticlabs/prysm](https://github.com/prysmaticlabs/prysm)) | `7.3.2` | ❌ Outdated |
+| `prysm` | `7.3.3` ([prysmaticlabs/prysm](https://github.com/prysmaticlabs/prysm)) | `7.3.3` | ✅ Up-to-date |
 | `teku` | `26.11.1` ([ConsenSys/teku](https://github.com/ConsenSys/teku)) | `26.11.1` | ✅ Up-to-date |
 
 ## Layer 1 Execution
@@ -55,30 +55,10 @@ _Last updated: 2026-12-05 11:41:42 UTC_
 | `besu` | `26.11.3` ([hyperledger/besu](https://github.com/hyperledger/besu)) | `26.11.3` | ✅ Up-to-date |
 | `erigon` | `3.8.3` ([ledgerwatch/erigon](https://github.com/ledgerwatch/erigon)) | `3.8.3` | ✅ Up-to-date |
 | `ethrex` | `33.0.0` ([lambdaclass/ethrex](https://github.com/lambdaclass/ethrex)) | `33.0.0` | ✅ Up-to-date |
-| `geth` | `1.17.11` ([ethereum/go-ethereum](https://github.com/ethereum/go-ethereum)) | `1.17.10` | ❌ Outdated |
+| `geth` | `1.17.11` ([ethereum/go-ethereum](https://github.com/ethereum/go-ethereum)) | `1.17.11` | ✅ Up-to-date |
 | `nethermind` | `2.3.0` ([NethermindEth/nethermind](https://github.com/NethermindEth/nethermind)) | `2.3.0` | ✅ Up-to-date |
-| `nimbus-ec` | `0.4.5` ([status-im/nimbus-eth1](https://github.com/status-im/nimbus-eth1)) | `0.3.0` | ❌ Outdated |
+| `nimbus-ec` | `0.4.5` ([status-im/nimbus-eth1](https://github.com/status-im/nimbus-eth1)) | `0.4.5` | ✅ Up-to-date |
 | `reth` | `2.11.0` ([paradigmxyz/reth](https://github.com/paradigmxyz/reth)) | `2.11.0` | ✅ Up-to-date |
-
-## Layer 1 Light Clients
-
-| Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
-| :------- | :------------------ | :----------------------- | :------: |
-| `helios` | `0.12.1` ([a16z/helios](https://github.com/a16z/helios)) | `0.11.1` | ❌ Outdated |
-
-## Layer 2
-
-| Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
-| :------- | :------------------ | :----------------------- | :------: |
-| `arbitrum-nitro` | `3.12.4` ([OffchainLabs/nitro](https://github.com/OffchainLabs/nitro)) | `3.11.3` | ❌ Outdated |
-| `fuel-network` | `0.48.4` ([FuelLabs/fuel-core](https://github.com/FuelLabs/fuel-core)) | `0.48.3` | ❌ Outdated |
-| `optimism-op-challenger` | `1.13.0` ([ethereum-optimism/optimism#op-challenger](https://github.com/ethereum-optimism/optimism#op-challenger)) | `1.9.3` | ❌ Outdated |
-| `optimism-op-geth` | `1.101702.3` ([ethereum-optimism/op-geth](https://github.com/ethereum-optimism/op-geth)) | `1.101702.3` | ✅ Up-to-date |
-| `optimism-op-node` | `1.22.0` ([ethereum-optimism/optimism#op-node](https://github.com/ethereum-optimism/optimism#op-node)) | `1.19.0` | ❌ Outdated |
-| `optimism-op-reth` | `2.11.0` ([paradigmxyz/reth](https://github.com/paradigmxyz/reth)) | `1.10.2` | ❌ Outdated |
-| `starknet-juno` | `0.17.1` ([NethermindEth/juno](https://github.com/NethermindEth/juno)) | `0.16.6` | ❌ Outdated |
-| `starknet-madara` | `N/A` ([madara-alliance/madara](https://github.com/madara-alliance/madara)) | `0.10.2` | ❓ N/A |
-| `starknet-pathfinder` | `0.24.3` ([equilibriumco/pathfinder](https://github.com/equilibriumco/pathfinder)) | `0.24.0` | ❌ Outdated |
 
 ## Web3
 

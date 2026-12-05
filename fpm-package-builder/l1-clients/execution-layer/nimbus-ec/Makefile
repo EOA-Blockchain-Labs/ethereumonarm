@@ -58,21 +58,21 @@ OUTPUTDIR       ?= ../../../packages
 # ----------------------------------------------------------------------
 # Upstream version and source info
 # ----------------------------------------------------------------------
-# NOTE: The "latest" release on this repo is a "nightly" build.
-# We must hardcode the desired version tag to get a stable release.
-# This can be overridden from CI/CLI (e.g., make NIMBUS_VERSION=0.2.3)
-NIMBUS_VERSION      ?= 0.3.0
-
-# Make one API call to the specific version tag to get all assets
-NIMBUS_RELEASE_JSON := $(shell curl -sL https://api.github.com/repos/status-im/nimbus-eth1/releases/tags/v$(NIMBUS_VERSION))
-NIMBUS_ASSETS_JSON  := $(shell echo "$(subst ",\",$(NIMBUS_RELEASE_JSON))" | jq -c '.assets[]' 2>/dev/null || echo "")
-NIMBUS_CLIENT_URL   := $(shell echo '$(NIMBUS_ASSETS_JSON)' | jq -r 'select(.name | contains("nimbus-linux-arm64")).browser_download_url')
-NIMBUS_PROXY_URL    := $(shell echo '$(NIMBUS_ASSETS_JSON)' | jq -r 'select(.name | contains("proxy-linux-arm64")).browser_download_url')
+# "releases/latest" is the latest stable release (nightlies are published as pre-releases).
+# Pin a version from CI/CLI if needed: make NIMBUS_VERSION=0.4.4
+NIMBUS_REPO_API     := https://api.github.com/repos/status-im/nimbus-eth1
+NIMBUS_VERSION      ?= $(shell curl -s $(NIMBUS_REPO_API)/releases/latest | jq -r '.tag_name // empty' | sed 's/^v//')
+NIMBUS_RELEASE_JSON := .build/release.json
 NIMBUS_DOWNLOADER_URL := https://raw.githubusercontent.com/status-im/nimbus-eth1/refs/heads/master/scripts/era_downloader.sh
 
-# SHA256 checksums from API digest field
-NIMBUS_CLIENT_SHA256 := $(shell echo '$(NIMBUS_ASSETS_JSON)' | jq -r 'select(.name | contains("nimbus-linux-arm64")).digest' | sed 's/sha256://')
-NIMBUS_PROXY_SHA256  := $(shell echo '$(NIMBUS_ASSETS_JSON)' | jq -r 'select(.name | contains("proxy-linux-arm64")).digest' | sed 's/sha256://')
+# Asset name prefixes. Exact prefixes matter: "libverifproxy-linux-arm64-..." also
+# contains "proxy-linux-arm64".
+NIMBUS_CLIENT_PREFIX := nimbus-linux-arm64-
+NIMBUS_PROXY_PREFIX  := nimbus_verified_proxy-linux-arm64-
+
+# The release JSON (including the release notes) is only ever read by jq from a file,
+# never expanded by make or the shell.
+asset_field = jq -r --arg p "$(1)" '[.assets[]? | select(.name | startswith($$p))] | if length == 1 then .[0].$(2) else empty end' $(NIMBUS_RELEASE_JSON)
 
 PKG_DEB      := $(OUTPUTDIR)/$(PKG_NAME)_$(NIMBUS_VERSION)-$(PKG_RELEASE)_$(PKG_ARCH).deb
 PKG_RPM      := $(OUTPUTDIR)/$(PKG_NAME)-$(NIMBUS_VERSION)-$(PKG_RELEASE).$(PKG_ARCH_RPM).rpm
@@ -133,38 +133,30 @@ prepare: ## Download latest Nimbus and stage into $(SOURCESDIR)/usr/bin
 	if [[ -z "$(NIMBUS_VERSION)" || "$(NIMBUS_VERSION)" == "null" ]]; then \
 	    echo "❌ Could not determine latest Nimbus version via GitHub API."; exit 1; \
 	fi
-	if [[ -z "$(NIMBUS_CLIENT_URL)" || -z "$(NIMBUS_PROXY_URL)" ]]; then \
-	    echo "❌ Could not resolve download URLs from GitHub API assets."; exit 1; \
-	fi
 	@echo "🔽 Downloading Nimbus $(NIMBUS_VERSION) binaries..."
 	mkdir -p .build $(SOURCESDIR)/usr/bin
-	
+	curl -sSfL -o "$(NIMBUS_RELEASE_JSON)" "$(NIMBUS_REPO_API)/releases/tags/v$(NIMBUS_VERSION)" || { echo "❌ Could not fetch release v$(NIMBUS_VERSION) from the GitHub API."; exit 1; }
+
 	@echo "Downloading downloader script..."
 	wget -q -O "$(SOURCESDIR)/usr/bin/era_downloader.sh" "$(NIMBUS_DOWNLOADER_URL)" || { echo "❌ Downloader script download failed"; exit 1; }
-	
-	@echo "Downloading client..."
-	wget -q -O ".build/client.tar.gz" "$(NIMBUS_CLIENT_URL)" || { echo "❌ Client download failed: $(NIMBUS_CLIENT_URL)"; exit 1; }
-	@echo "🔐 Verifying client SHA256..."
-	@echo "$(NIMBUS_CLIENT_SHA256)  .build/client.tar.gz" | sha256sum -c - || { echo "❌ Client SHA256 verification FAILED!"; rm -f ".build/client.tar.gz"; exit 1; };
-	
-	@echo "Downloading proxy..."
-	wget -q -O ".build/proxy.tar.gz" "$(NIMBUS_PROXY_URL)" || { echo "❌ Proxy download failed: $(NIMBUS_PROXY_URL)"; exit 1; }
-	@echo "🔐 Verifying proxy SHA256..."
-	@echo "$(NIMBUS_PROXY_SHA256)  .build/proxy.tar.gz" | sha256sum -c - || { echo "❌ Proxy SHA256 verification FAILED!"; rm -f ".build/proxy.tar.gz"; exit 1; };
-	
-	@echo "Extracting binaries..."
-	# Extraction for client (extracted as 'nimbus')
-	tar -xzf ".build/client.tar.gz" -C $(SOURCESDIR)/usr/bin/ --wildcards --no-anchored --strip-components 2 '*/nimbus'
-	mv $(SOURCESDIR)/usr/bin/nimbus $(SOURCESDIR)/usr/bin/nimbus_client
-	
-	# Extraction for proxy (extracted as 'nimbus_verified_proxy' or similar)
-	# Note: Current upstream ARM64 proxy archive is skeleton-only. 
-	# We attempt extraction but won't fail if it's missing for now to allow core client build.
-	tar -xzf ".build/proxy.tar.gz" -C $(SOURCESDIR)/usr/bin/ --wildcards --no-anchored --strip-components 2 '*/nimbus*' || true
-	[ -f $(SOURCESDIR)/usr/bin/nimbus ] && mv $(SOURCESDIR)/usr/bin/nimbus $(SOURCESDIR)/usr/bin/nimbus_verified_proxy || true
-	
 	chmod 0755 $(SOURCESDIR)/usr/bin/era_downloader.sh
-	rm -f $(SOURCESDIR)/usr/bin/nimbus*.sha512sum
+
+	# Client ("nimbus", the unified binary; the services run it as "nimbus executionClient")
+	# and verified proxy ("nimbus_verified_proxy"). Each tarball holds build/<binary>.
+	for spec in "$(NIMBUS_CLIENT_PREFIX):nimbus" "$(NIMBUS_PROXY_PREFIX):nimbus_verified_proxy"; do \
+	    prefix="$${spec%%:*}"; bin="$${spec##*:}"; \
+	    url="$$($(call asset_field,$$prefix,browser_download_url))"; \
+	    sha="$$($(call asset_field,$$prefix,digest) | sed 's/^sha256://')"; \
+	    if [[ -z "$$url" || -z "$$sha" ]]; then echo "❌ No single '$${prefix}*' asset with a digest in release v$(NIMBUS_VERSION)."; exit 1; fi; \
+	    echo "Downloading $$bin..."; \
+	    wget -q -O ".build/$$bin.tar.gz" "$$url" || { echo "❌ Download failed: $$url"; exit 1; }; \
+	    echo "🔐 Verifying $$bin SHA256..."; \
+	    echo "$$sha  .build/$$bin.tar.gz" | sha256sum -c - || { echo "❌ $$bin SHA256 verification FAILED!"; rm -f ".build/$$bin.tar.gz"; exit 1; }; \
+	    rm -rf ".build/$$bin.x" && mkdir -p ".build/$$bin.x" && tar -xzf ".build/$$bin.tar.gz" -C ".build/$$bin.x"; \
+	    found="$$(find ".build/$$bin.x" -type f -name "$$bin" -perm -u+x | head -n1)"; \
+	    [[ -n "$$found" ]] || { echo "❌ '$$bin' not found in $$url"; exit 1; }; \
+	    install -m 0755 "$$found" "$(SOURCESDIR)/usr/bin/$$bin"; \
+	done
 	@echo "✅ Binaries downloaded and verified in $(SOURCESDIR)/usr/bin"
 
 # ----------------------------------------------------------------------

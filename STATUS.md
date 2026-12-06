@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-05 19:34:15 UTC_
+_Last updated: 2026-12-06 11:38:41 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-05 19:34:15 UTC_
 ## Summary
 
 - Total packages checked: **27**
-- ✅ Up-to-date: **24** (88.9%)
-- ❌ Outdated: **3** (11.1%)
+- ✅ Up-to-date: **27** (100.0%)
+- ❌ Outdated: **0** (0.0%)
 - ❓ N/A: **0** (0.0%)
 
 ## Infra
@@ -33,7 +33,7 @@ _Last updated: 2026-12-05 19:34:15 UTC_
 | `ethereum-validator-metrics-exporter` | `0.0.4` ([ethpandaops/ethereum-validator-metrics-exporter](https://github.com/ethpandaops/ethereum-validator-metrics-exporter)) | `0.0.4` | ✅ Up-to-date |
 | `ethstaker-deposit-cli` | `1.3.0` ([eth-educators/ethstaker-deposit-cli](https://github.com/eth-educators/ethstaker-deposit-cli)) | `1.3.0` | ✅ Up-to-date |
 | `mev-boost` | `1.12` ([flashbots/mev-boost](https://github.com/flashbots/mev-boost)) | `1.12` | ✅ Up-to-date |
-| `stakewise-operator` | `5.1.4` ([stakewise/v3-operator](https://github.com/stakewise/v3-operator)) | `5.1.2` | ❌ Outdated |
+| `stakewise-operator` | `5.1.4` ([stakewise/v3-operator](https://github.com/stakewise/v3-operator)) | `5.1.4` | ✅ Up-to-date |
 | `vero` | `1.4.2` ([serenita-org/vero](https://github.com/serenita-org/vero)) | `1.4.2` | ✅ Up-to-date |
 | `vouch` | `1.13.2` ([attestantio/vouch](https://github.com/attestantio/vouch)) | `1.13.2` | ✅ Up-to-date |
 
@@ -64,5 +64,5 @@ _Last updated: 2026-12-05 19:34:15 UTC_
 
 | Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
 | :------- | :------------------ | :----------------------- | :------: |
-| `bee` | `2.8.3` ([ethersphere/bee](https://github.com/ethersphere/bee)) | `2.8.2` | ❌ Outdated |
-| `kubo` | `0.43.2` ([ipfs/kubo](https://github.com/ipfs/kubo)) | `0.43.1` | ❌ Outdated |
+| `bee` | `2.8.3` ([ethersphere/bee](https://github.com/ethersphere/bee)) | `2.8.3` | ✅ Up-to-date |
+| `kubo` | `0.43.2` ([ipfs/kubo](https://github.com/ipfs/kubo)) | `0.43.2` | ✅ Up-to-date |

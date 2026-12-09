@@ -8,7 +8,7 @@
 Main Features
 =============
 
-Ethereum on ARM provides a complete, production-ready platform for running Ethereum nodes on ARM hardware. Our images transform simple ARM boards into powerful Ethereum infrastructure with enterprise-grade features and ease of use.
+Ethereum on ARM provides a complete, production-ready platform for running Ethereum nodes on ARM hardware. Our installer transforms simple ARM boards into powerful Ethereum infrastructure with enterprise-grade features and ease of use.
 
 .. grid:: 1 2 2 3
    :gutter: 3

@@ -120,7 +120,7 @@ Step 1: Running a Full Ethereum Node
 
 .. warning::
 
-  Remember, this setup requires an ARM64 device with the Ethereum on ARM image already installed.
+  Remember, this setup requires an ARM64 device with Ethereum on ARM already installed.
 
 Let's make sure the :guilabel:`ls-lido` is installed. Run on your node:
 

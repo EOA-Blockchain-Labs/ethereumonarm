@@ -14,12 +14,12 @@ Ethereum on ARM provides support for Gnosis Chain, allowing you to run your own 
 Gnosis Chain Support
 --------------------
 
-Setting up a Gnosis Chain node on Ethereum on ARM is straightforward. Since our images ship with pre-installed clients, you only need to select and enable the Gnosis-specific systemd services.
+Setting up a Gnosis Chain node on Ethereum on ARM is straightforward. Since the installer sets up all the clients, you only need to select and enable the Gnosis-specific systemd services.
 
 1. Install the OS
 ~~~~~~~~~~~~~~~~~
 
-Follow the :doc:`Installation Guide </getting-started/installation>` to flash the Ethereum on ARM image to your device and complete the initial boot process.
+Follow the :doc:`Installation Guide </getting-started/installation>` to flash Armbian to your device and run the Ethereum on ARM installer.
 
 2. Select Your Clients
 ~~~~~~~~~~~~~~~~~~~~~~

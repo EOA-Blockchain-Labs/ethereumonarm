@@ -17,7 +17,7 @@ If this is your first time configuring network access, review
 Pre-installed Nginx proxy
 -------------------------
 
-All recent Ethereum on ARM images include an **Nginx reverse proxy**
+All recent Ethereum on ARM installations include an **Nginx reverse proxy**
 preconfigured to route HTTPS (port 443) to the local Execution Layer
 JSON-RPC port 8545.
 
@@ -56,7 +56,7 @@ Firewall integration
 --------------------
 
 UFW profiles make enabling HTTPS and node networking simple. These profiles are pre-installed
-on all Ethereum on ARM images (via the ``ethereumonarm-monitoring-extras`` package).
+on all Ethereum on ARM installations (via the ``ethereumonarm-monitoring-extras`` package).
 
 Typical configuration:
 

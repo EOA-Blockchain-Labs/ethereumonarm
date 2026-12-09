@@ -13,7 +13,7 @@ This guide assumes you have:
 
 - **3 ARM devices** running Ethereum on ARM (Rock 5B, Orange Pi 5 Plus, NanoPC-T6, etc.)
 - **PiVPN/WireGuard configured** per :doc:`/system/network-vpn` (10.1.25.0/24 subnet)
-- L1 clients pre-installed (Nethermind, Lighthouse come with the image)
+- L1 clients installed (Nethermind and Lighthouse are installed by the installer)
 
 Architecture Overview
 ---------------------
@@ -80,7 +80,7 @@ Machine 1: L1 Node (10.1.25.11)
 
 This machine runs the Ethereum L1 clients (Nethermind + Lighthouse) for Sepolia.
 
-L1 clients are pre-installed on the Ethereum on ARM image.
+L1 clients are installed by the Ethereum on ARM installer.
 
 Configure Nethermind
 --------------------

@@ -27,9 +27,9 @@ Running an Ethereum node on an ARM board offers clear benefits, including energy
 
 What We Offer
 -------------
-We provide a ready-to-use operating system based on **Ubuntu 24.04 LTS**, designed specifically for Ethereum performance. Our images include a complete software stack with all major Execution, Consensus, and Layer 2 clients, along with integrated management and monitoring tools.
+We provide a one-command installer that turns a stock **Armbian** system (based on Ubuntu 24.04 or 26.04) into an Ethereum node. It installs a complete software stack with all major Execution, Consensus, and Layer 2 clients, along with integrated management and monitoring tools.
 
-To explore the full capabilities of our images, check out our :doc:`Main Features </overview/features>` page.
+To explore the full capabilities of Ethereum on ARM, check out our :doc:`Main Features </overview/features>` page.
 
 Supported Hardware
 ------------------

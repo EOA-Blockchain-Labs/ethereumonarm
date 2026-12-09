@@ -158,10 +158,10 @@ ARM boards are designed to live in your home, not a data center.
 
 We have done the hard work for you.
 
-*   **Plug & Play Images**: Flash the SD card, plug it in, and turn it on.
-*   **Auto-Configuration**: Our scripts handle disk formatting, paritioning, and user setup automatically.
-*   **Pre-Installed Software**: Geth, Nethermind, Lighthouse, and more are pre-installed as systemd services.
-*   **Zero Linux Knowledge Needed**: You don't need to be a sysadmin. If you can flash an SD card, you can run a node.
+*   **One-Command Install**: Flash Armbian to an SD card, boot the board and run a single command.
+*   **Auto-Configuration**: Our scripts handle disk formatting, partitioning, and user setup automatically.
+*   **Ready-to-Use Software**: Geth, Nethermind, Lighthouse, and more are installed as systemd services.
+*   **Zero Linux Knowledge Needed**: You don't need to be a sysadmin. If you can flash an SD card and paste a command, you can run a node.
 
 5. True Decentralization
 ------------------------

@@ -8,22 +8,26 @@
 Recommended Hardware
 ====================
 
-In order to run an Ethereum node with our images, you will need one of these devices:
+In order to run an Ethereum node with Ethereum on ARM, you will need one of these devices (with 16 GB of RAM or more):
 
-* NanoPC T6
-* Rock 5B
+* NanoPC-T6
+* Rock 5B / 5B+ / 5T
 * Orange Pi 5 Plus
-* Raspberry Pi 5
+* Orange Pi 6 Plus
+* Radxa Dragon Q8B
+* Raspberry Pi 5 (not recommended)
+
+See :doc:`/getting-started/installation` for the Armbian image to use on each board.
 
 .. tip::
-  We strongly recommend **NanoPC T6, Rock 5B or Orange Pi 5 Plus** boards to run an Ethereum full/staking node. 
+  We strongly recommend **NanoPC-T6, Rock 5B or Orange Pi 5 Plus** boards to run an Ethereum full/staking node. 
 
 This is the recommended hardware to run an **Execution Layer client** + **Consensus Layer client**. 
 If you don't know what an Ethereum node is, please visit the :doc:`Operation Introduction </running-a-node/introduction>`.
 
 .. warning::
   The Raspberry Pi 5 doesn't have native NVMe disk support. If you own a Raspberry Pi 5 with 16 GB of RAM and want to run 
-  a node, you can use our image to do so. If not, we strongly recommend to acquire one of the above devices.
+  a node, you can use our installer to do so. If not, we strongly recommend to acquire one of the above devices.
 
 
 .. tabs::

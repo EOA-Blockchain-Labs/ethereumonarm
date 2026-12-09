@@ -68,9 +68,9 @@ Installation Steps
 The general process for all paths is:
 
 1.  **Get Hardware**: Acquire a supported ARM Board (Rock 5B, Orange Pi 5 Plus, etc.).
-2.  **Flash Image**: Download and write our custom Linux image to a MicroSD card.
+2.  **Flash Armbian**: Download the Armbian minimal image (Ubuntu based) for your board and write it to a MicroSD card.
 3.  **Assemble**: Connect NVMe SSD, Ethernet, and Power.
-4.  **Auto-Install**: Power on and let the automated script configure your system (10-15 mins).
+4.  **Install**: Log in as ``root`` and run the Ethereum on ARM installer (one command).
 5.  **Run Clients**: Enable and start your chosen Ethereum software.
 
 Ready to begin?

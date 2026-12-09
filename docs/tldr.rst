@@ -14,10 +14,10 @@ Ethereum on ARM is a project that helps you run an **Ethereum node** on a small,
 
 **In simple words:**
 
-- We give you a ready-to-use operating system (based on Ubuntu)
-- You flash it to a memory card
+- You flash a standard Armbian (Ubuntu based) image to a memory card
 - You plug it into your ARM board
-- Your node starts automatically
+- You run one command, and it installs everything
+- Your board is ready to run an Ethereum node
 
 Why run your own node?
 ----------------------
@@ -36,14 +36,16 @@ To run a node, you need:
 
 1. **An ARM board** with 16GB of RAM
 
-   - NanoPC T6 (recommended)
-   - Rock 5B (recommended)
+   - NanoPC-T6 (recommended)
+   - Rock 5B / 5B+ / 5T (recommended)
    - Orange Pi 5 Plus
-   - Raspberry Pi 5
+   - Orange Pi 6 Plus
+   - Radxa Dragon Q8B
+   - Raspberry Pi 5 (not recommended)
 
 2. **A fast SSD** - 2TB NVMe minimum, 4TB recommended (for storing blockchain data)
 
-3. **A MicroSD card** - 16GB or more (for the operating system)
+3. **A MicroSD card** - 32GB or more (for the operating system)
 
 4. **Ethernet cable** - Wi-Fi is not recommended
 
@@ -52,32 +54,39 @@ To run a node, you need:
 How to get started?
 -------------------
 
-**Step 1: Download the image**
+**Step 1: Flash Armbian**
 
-Go to our `releases page <https://github.com/EOA-Blockchain-Labs/ethereumonarm/releases>`_ and download the image for your board.
+Download the **Armbian minimal** image (Ubuntu based) for your board from `armbian.com <https://www.armbian.com/download/>`_
+and write it to your MicroSD card with a tool like `balenaEtcher <https://etcher.balena.io/>`_.
 
-**Step 2: Flash the image**
-
-Use a tool like `balenaEtcher <https://www.balena.io/etcher/>`_ to write the image to your MicroSD card.
-
-**Step 3: Connect everything**
+**Step 2: Connect everything**
 
 - Put the MicroSD card in your board
-- Connect the NVMe SSD
+- Connect the NVMe SSD (no need to format it)
 - Connect the Ethernet cable
 - Connect the power
 
-**Step 4: Wait**
+**Step 3: Log in as root**
 
-The first boot takes 10-15 minutes. The system will:
+Find your board's IP address on your router, then connect with SSH (password ``1234``).
+Armbian asks you to set a new root password; you can skip creating a user.
 
-- Format your SSD
-- Install all the software
-- Set up your user account
+.. code-block:: bash
+
+   ssh root@<your-board-ip>
+
+**Step 4: Run the installer**
+
+.. code-block:: bash
+
+   curl -fsSL https://raw.githubusercontent.com/EOA-Blockchain-Labs/ethereumonarm/main/install.sh | sudo bash
+
+It shows what it will do (including whether your SSD will be **formatted**), asks for confirmation,
+installs all the software and reboots the board.
 
 **Step 5: Log in**
 
-Find your board's IP address on your router. Then connect with SSH:
+After the reboot, connect as the ``ethereum`` user. You will be asked to change the password:
 
 .. code-block:: bash
 

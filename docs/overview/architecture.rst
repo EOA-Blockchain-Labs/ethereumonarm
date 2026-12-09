@@ -1,19 +1,19 @@
 .. _architecture:
 
 .. meta::
-   :description lang=en: Ethereum on ARM system architecture. Learn how the package builder, APT repository, and image creation tools work together.
-   :keywords: Ethereum node architecture, ARM package builder, FPM packaging, image creation, systemd services
+   :description lang=en: Ethereum on ARM system architecture. Learn how the package builder, APT repository, and installer work together.
+   :keywords: Ethereum node architecture, ARM package builder, FPM packaging, Armbian installer, Ansible, systemd services
 
 ======================
 Project Architecture
 ======================
 
-This page provides an overview of the Ethereum on ARM project architecture, illustrating how source code is transformed into distributed packages and ready-to-run images.
+This page provides an overview of the Ethereum on ARM project architecture, illustrating how source code is transformed into distributed packages and installed on ARM boards.
 
 High-Level Architecture
 =======================
 
-The project pipeline flows from upstream source code through our build systems to final artifacts (packages and images) consumed by end users.
+The project pipeline flows from upstream source code through our build systems to the packages consumed by end users.
 
 .. image:: ../_static/images/schema-light.png
    :align: center
@@ -27,8 +27,8 @@ The project pipeline flows from upstream source code through our build systems t
 
 1. **Package Builder**: Compiles binary packages (`.deb`) from upstream sources for ARM64.
 2. **APT Repository**: Hosts these packages, allowing for standard `apt install` and updates.
-3. **Image Creation Tool**: Builds full operating system images pre-installed with the repository and configuration scripts.
-4. **End Users**: Consume either the packages (existing systems) or full images (new deployments).
+3. **Installer**: ``install.sh`` runs an Ansible playbook on a stock Armbian system that prepares the NVMe disk, adds the APT repository and installs the packages.
+4. **End Users**: Run the installer on a new board, or install individual packages with ``apt`` on an existing system.
 
 Component Details
 =================
@@ -52,13 +52,14 @@ Located in ``fpm-package-builder/``, this component is responsible for:
    ├── infra/             # DVT, MEV-Boost, Monitoring
    └── utils/             # System utilities
 
-2. Image Creation Tool
-----------------------
+2. Installer and Image Creation Tool
+------------------------------------
 
-Located in ``image-creation-tool/``, this component builds the final OS images.
+*   **SBC Installer**: ``install.sh`` (repository root) installs ``git`` and Ansible on a stock **Armbian** (Ubuntu Noble or Resolute) system, downloads the Ansible playbook from ``image-creation-tool/ubuntu/sources/opt/ethereumonarm/ansible/`` and runs it: first a read-only plan, then the installation. See :doc:`/getting-started/installation`.
+*   **Cloud Images**: ``image-creation-tool/cloud/`` uses **Packer** to build Amazon Machine Images (AMI) and other cloud formats (VHD, GCE).
 
-*   **SBC Images**: Uses **Armbian** build tools to create bootable images for specific hardware (Rock 5B, Raspberry Pi 5).
-*   **Cloud Images**: Uses **Packer** to build Amazon Machine Images (AMI) and other cloud formats (VHD, GCE).
+.. note::
+   Pre-built SBC images are no longer published. The SBC image builder in ``image-creation-tool/ubuntu/`` is kept only for development.
 
 3. Configuration Standards
 --------------------------

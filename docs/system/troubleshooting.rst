@@ -87,12 +87,12 @@ This section covers common maintenance scenarios.
 Reflash SD Card
 ~~~~~~~~~~~~~~~
 
-If you need to reflash your MicroSD card (e.g., for an OS upgrade or corruption fix), follow these steps.
+If you need to reflash your MicroSD card (e.g., for an OS upgrade, a corrupted card or a new card), follow these steps.
 
 **Before you begin:**
 
 The system automatically runs a config sync daily to backup your ``/etc/ethereum`` directory to your NVMe drive (``/home/ethereum/.etc/ethereum``). However, it is **highly recommended** to run this manually before reflashing to ensure you have the very latest configurations backed up.
-http://10.1.25.12:3000/d/matWff6Zk/01-home?orgId=1&from=now-6h&to=now&timezone=browser
+
 .. code-block:: bash
 
    sudo ethereumonarm-config-sync.sh
@@ -101,12 +101,17 @@ http://10.1.25.12:3000/d/matWff6Zk/01-home?orgId=1&from=now-6h&to=now&timezone=b
 
 1.  **Power off** your board safely.
 2.  **Remove** the MicroSD card.
-3.  **Flash** the new image onto the MicroSD card using Etcher or ``dd``.
-4.  **Insert** the card and **Power on**.
+3.  **Flash** the Armbian minimal image (Ubuntu based) for your board onto the MicroSD card using Etcher or ``dd``.
+4.  **Insert** the card, **power on** and log in as ``root`` (password ``1234``).
+5.  **Run the installer** again (see :doc:`/getting-started/installation`):
+
+    .. code-block:: bash
+
+       curl -fsSL https://raw.githubusercontent.com/EOA-Blockchain-Labs/ethereumonarm/main/install.sh | sudo bash
 
 **Post-Installation:**
 
-On the first boot, the system will detect the backup on your NVMe drive and automatically restore your ``/etc/ethereum`` configurations.
+The installer keeps the data on your NVMe drive, detects the backup there and automatically restores your ``/etc/ethereum`` configurations and the ``ethereum`` user's crontab. The plan it shows before installing lists the backups it found.
 
 However, the system will **not** automatically restart your previous clients. You must manually re-enable the services you were using.
 

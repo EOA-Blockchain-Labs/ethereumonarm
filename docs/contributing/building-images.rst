@@ -288,6 +288,28 @@ Run ``make`` inside your directory. If successful, the ``.deb`` will appear in t
 
 The ``image-creation-tool`` directory contains scripts to build custom Armbian images for various Single Board Computers (SBCs).
 
+.. warning::
+   **Pre-built SBC images are no longer published.** Users now flash a stock Armbian image and run
+   ``install.sh`` (see :doc:`/getting-started/installation`). The SBC image builder below is kept for
+   development only. The Ansible playbook it embeds
+   (``image-creation-tool/ubuntu/sources/opt/ethereumonarm/ansible/``) is the one ``install.sh``
+   downloads and runs, so **do not move or rename that directory** without updating ``install.sh``.
+
+Testing installer changes
+^^^^^^^^^^^^^^^^^^^^^^^^^
+
+To test changes to the playbook or ``vars.yml`` on a board running Armbian, without pushing them to ``main``:
+
+.. code-block:: bash
+
+   # Use a local copy of the playbook directory
+   sudo ./install.sh --plan --ansible-dir ./image-creation-tool/ubuntu/sources/opt/ethereumonarm/ansible
+
+   # Or use a branch or tag of the repository
+   sudo ./install.sh --plan --ref my-branch
+
+Drop ``--plan`` to run the full installation.
+
 4.1. Setup
 ^^^^^^^^^^
 

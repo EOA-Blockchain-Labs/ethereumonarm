@@ -7,7 +7,7 @@ Solo Staking
 
 .. warning::
 
-  **DISCLAIMER**: Ethereum is an experimental technology. **Running the Ethereum on ARM image as
+  **DISCLAIMER**: Ethereum is an experimental technology. **Running Ethereum on ARM as
   a Consensus Layer validator node can lead you to ETH loss**. This is a risky operation and you
   alone are responsible for your actions using the Ethereum software included in this image
   or following the instructions of this guide.

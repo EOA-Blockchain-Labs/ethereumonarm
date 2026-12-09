@@ -4,7 +4,7 @@ Ethereum on ARM
 **Powering Decentralization with Low-Cost, Efficient Hardware**
 
 .. meta::
-   :description lang=en: Ethereum on ARM provides custom Linux images to turn ARM boards like NanoPC T6, Rock 5B, and Raspberry Pi 5 into full Ethereum nodes. Supports Geth, Nethermind, Lighthouse, Teku, and more.
+   :description lang=en: Ethereum on ARM turns ARM boards like NanoPC-T6, Rock 5B, Orange Pi 5 Plus and Raspberry Pi 5 into full Ethereum nodes with a one-command installer for Armbian. Supports Geth, Nethermind, Lighthouse, Teku, and more.
 
 .. figure:: /_static/images/ethereum-node-light.png
    :class: only-light
@@ -20,7 +20,7 @@ Ethereum on ARM
 
 Welcome to the official documentation for **Ethereum on ARM**.
 
-We provide custom, high-performance Linux images that turn affordable ARM Single Board Computers (SBCs) into full-featured Ethereum nodes. 
+We provide a one-command installer that turns affordable ARM Single Board Computers (SBCs) running Armbian into full-featured Ethereum nodes.
 
 .. tip::
    **Ready to start?**
@@ -30,17 +30,20 @@ We provide custom, high-performance Linux images that turn affordable ARM Single
 Supported Hardware
 ------------------
 
-Our images are optimized for the most powerful and efficient ARM boards available today.
+Ethereum on ARM is tested on the most powerful and efficient ARM boards available today.
 
 .. important::
    **Recommended Boards for Full/Staking Nodes:**
    
-   *   **NanoPC T6** (16GB)
+   *   **NanoPC-T6** (16GB)
    *   **Rock 5B** (16GB)
    *   **Orange Pi 5 Plus** (16GB)
    
    *Also Supported:*
-   *   **Raspberry Pi 5** (16GB + NVMe HAT)
+   *   **Rock 5B+ / Rock 5T** (16GB)
+   *   **Orange Pi 6 Plus** (16GB)
+   *   **Radxa Dragon Q8B** (16GB)
+   *   **Raspberry Pi 5** (16GB + NVMe HAT, not recommended)
 
 Documentation
 -------------

@@ -15,12 +15,12 @@ Ethereum on ARM provides the **Arbitrum Nitro** client, enabling you to run your
 Arbitrum Node Support
 ---------------------
 
-Setting up an Arbitrum node on Ethereum on ARM is straightforward. The images ship with the pre-installed Nitro client—you only need to configure your L1 endpoint and start the service.
+Setting up an Arbitrum node on Ethereum on ARM is straightforward. The installer sets up the Nitro client—you only need to configure your L1 endpoint and start the service.
 
 1. Install the OS
 ~~~~~~~~~~~~~~~~~
 
-Follow the :doc:`Installation Guide </getting-started/installation>` to flash the Ethereum on ARM image to your device and complete the initial boot process.
+Follow the :doc:`Installation Guide </getting-started/installation>` to flash Armbian to your device and run the Ethereum on ARM installer.
 
 2. Configure L1 Connection
 ~~~~~~~~~~~~~~~~~~~~~~~~~~

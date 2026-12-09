@@ -423,9 +423,10 @@ Reinstalling the OS (Re-flashing SD Card)
 
 If you re-flash the SD card while using NVMe storage:
 
-1. Flash the new Ethereum on ARM image.
-2. Boot the device. The ``first-boot`` script will detect the existing
-   ``/home/ethereum`` partition and **will not format it**.
+1. Flash the Armbian minimal image (Ubuntu based) for your board and run the
+   Ethereum on ARM installer again (see :doc:`/getting-started/installation`).
+2. The installer detects the existing ext4 data on the NVMe disk and **will not
+   format it**. Check that the plan says ``NVMe action: KEEP`` before confirming.
 3. If ``ethereumonarm-config-sync`` was enabled, configs will be restored.
 4. Re-enable services:
 

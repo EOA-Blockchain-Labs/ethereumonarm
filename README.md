@@ -11,9 +11,9 @@
 [![GitPOAP Badge](https://public-api.gitpoap.io/v1/repo/diglos/ethereumonarm/badge)](https://www.gitpoap.io/gh/diglos/ethereumonarm)
 
 **Ethereum on ARM** is a project that makes it easy to run a full Ethereum node on
-low-power ARM devices. We provide Plug-and-Play (PnP) Ubuntu/Armbian images for a
-variety of ARM64 boards, allowing users to easily set up and maintain both
-execution and consensus nodes.
+low-power ARM devices. A one-command installer turns a stock Armbian (Ubuntu)
+system on a variety of ARM64 boards into a ready-to-use node, allowing users to
+easily set up and maintain both execution and consensus nodes.
 
 Our main goal is to lower the barrier to entry so more people can participate in
 the Ethereum network, either by running a full node or by staking from home.
@@ -120,7 +120,8 @@ We support a wide range of Ethereum software, all packaged as standard `.deb` fi
 This repository is organized into several key components:
 
 - **[fpm-package-builder](fpm-package-builder/)**: Contains the tooling, Makefiles, and scripts used to build Debian (`.deb`) and RPM packages for all supported Ethereum clients and utilities. This system uses a **Docker-based workflow** to ensure reproducible builds across different environments.
-- **[image-creation-tool](image-creation-tool/)**: Scripts and configurations for generating the custom Ubuntu and Armbian images that come pre-configured with our optimizations.
+- **[install.sh](install.sh)**: The installer. It runs the Ansible playbook in `image-creation-tool/ubuntu/sources/opt/ethereumonarm/ansible/` on a stock Armbian system.
+- **[image-creation-tool](image-creation-tool/)**: The installer's Ansible playbook, the cloud image builder (Packer), and the legacy SBC image builder (pre-built SBC images are no longer published).
 - **[docs](docs/)**: Source files for our official documentation.
 
 ## 📦 Package status
@@ -130,10 +131,23 @@ see our **[Status Page](STATUS.md)**.
 
 ## 🚀 Installation
 
-### Using our Images (Recommended)
+### Installer (Recommended)
 
-To get started quickly, we recommend using our pre-built images. Please follow our
-**[step-by-step installation guide](https://ethereum-on-arm-documentation.readthedocs.io)**.
+Requirements: a supported ARM64 board with at least 16 GB of RAM (NanoPC-T6, Rock 5B/5B+/5T,
+Orange Pi 5 Plus, Orange Pi 6 Plus, Radxa Dragon Q8B, Raspberry Pi 5), an NVMe disk of at least
+2 TB, and a microSD card.
+
+1. Flash the **Armbian minimal** image (Ubuntu Noble or Resolute) for your board to the microSD card.
+2. Boot the board and log in as `root` (default password `1234`).
+3. Run:
+
+   ```bash
+   curl -fsSL https://raw.githubusercontent.com/EOA-Blockchain-Labs/ethereumonarm/main/install.sh | sudo bash
+   ```
+
+The installer shows what it will do with the NVMe disk (an existing ext4 node is kept; other filesystems
+are **formatted**) and asks for confirmation before changing anything. See the
+**[step-by-step installation guide](https://ethereum-on-arm-documentation.readthedocs.io/en/latest/getting-started/installation.html)**.
 
 ### Building from Source
 

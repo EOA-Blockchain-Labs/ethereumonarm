@@ -63,7 +63,7 @@ Before you begin, ensure you have gathered all the necessary hardware and comple
 
 -   **Hardware Assembled:** Rock 5B or Orange Pi 5 Plus (32GB), NVMe SSD, MicroSD Card, Power Supply, Ethernet Cable, Case with Heatsink are physically assembled.
 -   **Buy Links Ready:** Keep the buy links for your hardware handy in case you need to re-order or check specifications.
--   **Download Links Saved:** You have saved the download links for the Ethereum on ARM images for your chosen board.
+-   **Armbian Image Downloaded:** You have downloaded the Armbian minimal (Ubuntu based) image for your board (see the :doc:`Installation Guide </getting-started/installation>`).
 -   **Checksum Verification Tools Installed:** You have tools installed on your computer to verify SHA256 checksums (e.g., ``sha256sum`` on Linux/macOS, or a checksum verification tool on Windows).
 -   **Flashing Software Installed:** Balena Etcher is downloaded and installed on your computer.
 -   **SSH Client Ready:** You have an SSH client installed (PuTTY for Windows, or Terminal on Linux/macOS).
@@ -89,7 +89,7 @@ Choosing the right hardware is crucial for a stable and performant Supernode.  L
 
 *   **MicroSD Card:** 16GB minimum, Class 10 recommended.
 
-    *   **Purpose:**  The MicroSD card will hold the operating system and boot files.  16GB is sufficient for the Ethereum on ARM image. Class 10 or higher ensures decent read/write speeds for smooth booting.
+    *   **Purpose:**  The MicroSD card will hold the operating system and boot files.  32GB or more is recommended. A1/A2 class cards ensure decent read/write speeds for smooth booting.
 
 *   **NVMe SSD:** 4TB recommended (2TB *absolute minimum*).
 
@@ -134,163 +134,21 @@ Choosing the right hardware is crucial for a stable and performant Supernode.  L
 Software Prerequisites
 ----------------------
 
-1.  **Flash the Ethereum on ARM Image - Detailed Steps:**
+1.  **Install Ethereum on ARM:**
 
-    We will now prepare your MicroSD card with the necessary operating system and Ethereum node software.
+    Follow the :doc:`Installation Guide </getting-started/installation>` for your Rock 5B or Orange Pi 5 Plus:
 
-    *   **Download the Appropriate Image (and Verify Checksum):**
+    *   Flash the **Armbian minimal** image (Ubuntu based) to the MicroSD card.
+    *   Insert the MicroSD card, check that the NVMe SSD and the Ethernet cable are connected, and power on the board.
+    *   Log in as ``root`` (password ``1234``) and run the installer:
 
-        You need to download the correct Ethereum on ARM image specifically designed for your board. **Always verify the SHA256 checksum** after downloading to ensure the file is complete and not corrupted.  A corrupted image can lead to boot failures or system instability.
+        .. prompt:: bash $
 
-        *   **For Rock 5B (32GB):**
+            curl -fsSL https://raw.githubusercontent.com/EOA-Blockchain-Labs/ethereumonarm/main/install.sh | sudo bash
 
-            *   Download Link: |rock5b_file|_
-            *   SHA256 Checksum: |rock5b_sha256|
+2.  **Wait for the Reboot:**
 
-            **Verifying Checksum on Windows:**
-
-            1.  Download a checksum verification tool like `HashCheck` (free and open-source).
-            2.  Install HashCheck.
-            3.  Right-click on the downloaded ``.img.zip`` file.
-            4.  Select "Checksums" from the context menu.
-            5.  HashCheck will calculate various checksums, including SHA256.
-            6.  **Compare the calculated SHA256 value to the provided checksum:** |rock5b_sha256|.  **They MUST match exactly.** If they do not match, re-download the image file.
-
-            **Verifying Checksum on macOS/Linux:**
-
-            7.  Open your terminal application.
-            8.  Navigate to the directory where you downloaded the ``.img.zip`` file using the ``cd`` command (e.g., ``cd Downloads``).
-            9.  Run the following command in your terminal:
-
-            .. prompt:: bash $
-
-                sha256sum ethonarm_rock5b_25.11.00.img.zip
-
-            10. **Compare the output to the provided checksum:** |rock5b_sha256|. **They MUST match exactly.** If they do not match, re-download the image file.
-
-        *   **For Orange Pi 5 Plus (32GB):**
-
-            *   Download Link: |orangepi5-plus_file|_
-            
-            *   SHA256 Checksum: |orangepi5-plus_sha256|
-
-            **Verify Checksum (using the same methods as described for Rock 5B, but comparing against the Orange Pi 5 Plus checksum: |orangepi5-plus_sha256|).**
-
-    *   **Flashing the Image onto the MicroSD Card - Using Etcher (Recommended):**
-
-        Etcher is a user-friendly and reliable tool for flashing operating system images to SD cards and USB drives.
-
-        1.  **Download and Install Etcher:**  If you haven't already, download and install Balena Etcher from `<https://www.balena.io/etcher/>`_. Choose the version for your operating system.
-
-        2.  **Open Etcher:** Launch the Etcher application.
-
-        3.  **Select Image:** Click "Flash from file" and choose the downloaded ``.img.zip`` file.  **(Do NOT unzip the file, Etcher can handle .zip directly.)**
-
-        4.  **Select Target:** Click "Select target" and **carefully select your MicroSD card drive.**  **Double-check that you have chosen the correct drive letter for your MicroSD card.  Flashing to the wrong drive will erase data on that drive!** Etcher usually highlights removable drives to help prevent mistakes.
-
-            .. image:: /_static/images/balena.png
-               :alt: Etcher interface example
-               :width: 600 px
-               :align: center
-
-
-        5.  **Flash!:** Click the "Flash!" button. Etcher will write the image to your MicroSD card and then verify the write process.
-
-        6.  **Flash Complete:**  Wait until Etcher displays a "Flash Complete!" message. This may take several minutes.
-
-        7.  **Safely Eject:** Safely eject the MicroSD card from your computer.  This is important to prevent data corruption. Use your operating system's "eject" or "safely remove hardware" function.
-
-    *   **Flashing the Image - Using ``dd`` (Linux/macOS - Advanced Users):**
-
-        The ``dd`` command is a powerful command-line tool for copying data, including flashing images to disk.  **However, it is also potentially dangerous if used incorrectly, as it can easily overwrite your hard drive.  Use this method with extreme caution and double-check all commands before executing.**
-
-        1.  **Identify MicroSD Card Device Name:**  You need to determine the device name assigned to your MicroSD card by your operating system.  **Incorrectly identifying this device name can lead to data loss on your computer's hard drive.**
-
-            Open your terminal and run:
-
-            .. prompt:: bash $
-
-                sudo fdisk -l
-
-            Examine the output carefully. Look for a device that corresponds to the size of your MicroSD card. It will likely be something like ``/dev/mmcblk0`` or ``/dev/sdX`` (where X is a letter like ``a``, ``b``, ``c``, etc.).  **Be absolutely sure you have identified the correct device name.**
-
-            **Example Output (Device names may vary):**
-
-            .. code-block:: text
-
-                Disk /dev/sda: 256GB ... (Your Hard Drive - DO NOT USE)
-                Disk /dev/mmcblk0: 15.9GB ... (Likely your MicroSD Card - VERIFY SIZE!)
-
-
-            **If you are unsure, remove and re-insert the MicroSD card and run ``sudo fdisk -l`` again to see which device appears/disappears.**
-
-        2.  **Unzip the Image File:** Navigate to the directory where you downloaded the ``.img.zip`` file in your terminal and unzip it. For example, for the Rock 5B:
-
-            .. prompt:: bash $
-
-                unzip ethonarm_rock5b_24.09.00.img.zip
-
-            This will extract the ``.img`` file (e.g., ``ethonarm_rock5b_24.09.00.img``).
-
-        3.  **Flash the Image using ``dd``:**  **Double-check the command below VERY carefully before executing! Incorrect device name can lead to data loss!**
-
-            Replace ``/dev/mmcblk0`` with the **correct device name** you identified for your MicroSD card.  Replace ``ethonarm_rock5b_24.09.00.img`` with the correct ``.img`` filename if you are using the Orange Pi 5 Plus image.
-
-            .. prompt:: bash $
-
-                sudo dd bs=1M if=ethonarm_rock5b_24.09.00.img of=/dev/mmcblk0 conv=fdatasync status=progress
-
-            **Explanation of ``dd`` command options:**
-
-            *   ``sudo``:  Runs the command with administrator privileges (required to write to disk devices).
-            *   ``dd``: The command itself.
-            *   ``bs=1M``: Sets the block size to 1 megabyte for faster transfer.
-            *   ``if=ethonarm_rock5b_24.09.00.img``:  Specifies the **input file** – the ``.img`` file you extracted.
-            *   ``of=/dev/mmcblk0``: Specifies the **output file** – **YOUR MICROSD CARD DEVICE NAME (VERY IMPORTANT TO BE CORRECT)**.
-            *   ``conv=fdatasync``: Ensures data is physically written to disk before ``dd`` completes.
-            *   ``status=progress``: Shows a progress bar during the flashing process (requires a recent version of ``dd``).
-
-        4.  **Wait for Completion:** The ``dd`` command will take some time to complete.  The ``status=progress`` option will show you the progress.  **Do not interrupt the process.**  It is finished when you see output indicating completion and the command prompt returns.
-
-        5.  **Safely Eject:** Safely eject the MicroSD card after the command completes.
-
-2.  **Boot the Board - Initial Setup:**
-
-    Now we will boot your Rock 5B or Orange Pi 5 Plus with the flashed MicroSD card and start the initial setup process.
-
-    1.  **Insert MicroSD Card:** Insert the flashed MicroSD card into the MicroSD card slot on your Rock 5B or Orange Pi 5 Plus.
-    2.  **Connect NVMe SSD:** Ensure your NVMe SSD is properly inserted into the NVMe slot on the board.
-    3.  **Connect Ethernet Cable:** Connect an Ethernet cable from your router to the Ethernet port on the board.
-    4.  **Connect Power Supply:** Connect the official power supply to the board and plug it into a power outlet. The board should power on automatically.
-    5.  **Initial Boot & Setup Script:** The first boot will take significantly longer than subsequent boots (10-15 minutes).  During this time, the system will:
-
-        *   Expand the filesystem on the MicroSD card to use the full space.
-        *   Initialize the operating system.
-        *   Install necessary software components.
-        *   **The device will reboot automatically after the initial setup is complete.**
-
-    6.  **Wait for Reboot:** Allow the board to complete the reboot process.  Do not interrupt power during this time.
-
-    **Troubleshooting Boot Issues:**
-
-    *   **Board Does Not Power On:**
-
-        *   Check power supply connection at both the board and power outlet.
-        *   Ensure you are using the official or recommended power supply.
-        *   Try a different power outlet.
-    *   **Board Powers On but No Network Connection:**
-
-        *   Check Ethernet cable connection at both the board and router.
-        *   Ensure the Ethernet cable is not damaged.
-        *   Check your router to ensure it is functioning and providing DHCP addresses.
-        *   Try booting the board *without* the NVMe SSD connected initially to rule out SSD-related boot issues.
-    *   **Board Seems to be Booting but No Output (If using monitor):**
-
-        *   Ensure HDMI cable is properly connected to both the board and monitor.
-        *   Try a different HDMI cable and monitor if possible.
-        *   Verify your monitor is powered on and set to the correct HDMI input source.
-        *   It's possible the initial boot process is running headless, and you need to find the IP address (see next step) even if you have a monitor connected.
-
+    The installer shows a plan, asks for confirmation, installs all clients and **reboots the board automatically** when it finishes. Do not interrupt power during the installation.
 
 3.  **Log In and Change Password - Initial Access:**
 
@@ -379,7 +237,7 @@ The first crucial step in setting up your Optimism Supernode is to establish a f
     *   **Execution Layer (EL):**  Handles transaction execution, state management, and the Ethereum Virtual Machine (EVM).  Examples of EL clients include Geth, Nethermind, Erigon, and Besu.
     *   **Consensus Layer (CL):**  (Also known as the Beacon Chain) Handles block production, attestation, and finalization, ensuring network consensus. Examples of CL clients include Lighthouse, Prysm, Nimbus, Teku, Lodestar, and Grandine.
 
-    The Ethereum on ARM image you flashed comes pre-configured to support several client combinations.  For this detailed guide, **we will utilize Geth as the Execution Layer (EL) client and Prysm as the Consensus Layer (CL) client.** These are popular and well-regarded clients.
+    The Ethereum on ARM installer sets up several client combinations.  For this detailed guide, **we will utilize Geth as the Execution Layer (EL) client and Prysm as the Consensus Layer (CL) client.** These are popular and well-regarded clients.
 
     .. note::
        **Alternative Client: Nethermind**
@@ -727,7 +585,7 @@ Nethermind offers a streamlined setup where the execution client and the rollup 
 Step 3: Firewall Configuration
 -------------------------------
 
-Configuring a firewall is a **strongly recommended** security measure to protect your Supernode and home network. A firewall acts as a gatekeeper, controlling network traffic and preventing unauthorized access to your system.  We will use **UFW (Uncomplicated Firewall)**, a user-friendly and powerful firewall management tool that is readily available on the Ethereum on ARM image.
+Configuring a firewall is a **strongly recommended** security measure to protect your Supernode and home network. A firewall acts as a gatekeeper, controlling network traffic and preventing unauthorized access to your system.  We will use **UFW (Uncomplicated Firewall)**, a user-friendly and powerful firewall management tool that is installed by Ethereum on ARM.
 
 **Understanding Firewall Basics**
 
@@ -982,7 +840,7 @@ After completing the installation and firewall configuration, it is crucial to *
 
     For a more thorough verification, you can check if the RPC (Remote Procedure Call) endpoints of your node components are responding correctly. RPC endpoints allow you to interact with your node programmatically (e.g., to query blockchain data, submit transactions, etc.).
 
-    We will use `curl`, a command-line tool for transferring data with URLs, to make simple requests to the RPC endpoints.  The Ethereum on ARM image pre-configures RPC endpoints for Geth, Prysm, `op-geth`, and `op-node`.
+    We will use `curl`, a command-line tool for transferring data with URLs, to make simple requests to the RPC endpoints.  Ethereum on ARM pre-configures RPC endpoints for Geth, Prysm, `op-geth`, and `op-node`.
 
     *   **Geth (L1 EL) - Check `eth_syncing` RPC Method:**
 
@@ -1061,7 +919,7 @@ After completing the installation and firewall configuration, it is crucial to *
 
 **Regular Monitoring - Keeping an Eye on Your Supernode:**
 
-Once your Supernode is verified and running, it's important to monitor it regularly to ensure continued healthy operation.  You can use the same `journalctl` commands and RPC endpoint checks described above for ongoing monitoring.  You can also consider setting up more advanced monitoring tools for proactive alerting and performance analysis (discussed briefly in the "Advanced Topics" section).  Regularly check for updates to the Ethereum on ARM image and your node software to ensure you are running the latest versions with security patches and performance improvements.
+Once your Supernode is verified and running, it's important to monitor it regularly to ensure continued healthy operation.  You can use the same `journalctl` commands and RPC endpoint checks described above for ongoing monitoring.  You can also consider setting up more advanced monitoring tools for proactive alerting and performance analysis (discussed briefly in the "Advanced Topics" section).  Regularly check for updates to your node software (``update-ethereum`` or ``sudo apt update && sudo apt upgrade``) to ensure you are running the latest versions with security patches and performance improvements.
 
 Step 5: Advanced Topics and Next Steps
 --------------------------------------
@@ -1098,13 +956,13 @@ The verification and monitoring methods described in Step 4 are a good starting 
 
     This will update the base operating system and any installed packages, including security updates.
 
-*   **Ethereum on ARM Image Updates:**
+*   **Ethereum on ARM Updates and Reinstallation:**
 
-    The Ethereum on ARM image itself may be updated periodically with new versions of node software, OS improvements, and configuration changes.  Stay informed about new image releases from the Ethereum on ARM project (check their website, community forums, or release announcements).  When a new image is released, consider flashing the new image to a *new* MicroSD card and migrating your configuration and data (if necessary and if you made customisations beyond the basic guide setup) to the new image.  **Always back up your configuration before making major system changes or flashing new images.**
+    Ethereum on ARM client packages are updated through the APT repository: run ``update-ethereum`` or ``sudo apt update && sudo apt upgrade``. To reinstall the operating system (for example, after a MicroSD card failure), flash a new Armbian image and run the installer again: it keeps your NVMe data and restores your configuration (see :doc:`/getting-started/installation`). **Always back up your configuration before making major system changes.**
 
-*   **Node Client Updates (Advanced - usually managed by the image):**
+*   **Node Client Updates (Advanced - usually managed by APT packages):**
 
-    In most cases, the Ethereum on ARM image manages the versions of Geth, Prysm, `op-geth`, and `op-node` clients.  Updating the image is the recommended way to update these components.  However, if you become more advanced, you *could* potentially update individual node clients manually (e.g., by downloading new binaries and replacing existing ones).  Manual updates are generally not recommended for beginners and should be done with caution and following official documentation for each client.  Incorrect manual updates can lead to node instability or failure.
+    In most cases, the Ethereum on ARM APT repository provides the versions of Geth, Prysm, `op-geth`, and `op-node` clients.  Updating the packages with APT is the recommended way to update these components.  However, if you become more advanced, you *could* potentially update individual node clients manually (e.g., by downloading new binaries and replacing existing ones).  Manual updates are generally not recommended for beginners and should be done with caution and following official documentation for each client.  Incorrect manual updates can lead to node instability or failure.
 
 *   **Security Best Practices (Review and Enhance):**
 
@@ -1120,7 +978,7 @@ As a Supernode operator, you are in the perfect position to further secure the n
 
 Once you have a solid understanding of the basic Supernode setup, you can explore more advanced configuration options. **Proceed with caution when modifying advanced settings, and always back up your configuration files before making changes.**
 
-*   **Customizing Node Client Configurations:** The Ethereum on ARM image provides default configurations for Geth, Prysm, `op-geth`, and `op-node`.  You can examine the configuration files (e.g., `/etc/ethereum/geth.conf`, `/etc/ethereum/prysm-beacon.conf`, `/etc/ethereum/op-node.conf`, `/etc/ethereum/op-geth.conf`) to understand the available settings and potentially customize them.  Configuration options might include:    
+*   **Customizing Node Client Configurations:** Ethereum on ARM provides default configurations for Geth, Prysm, `op-geth`, and `op-node`.  You can examine the configuration files (e.g., `/etc/ethereum/geth.conf`, `/etc/ethereum/prysm-beacon.conf`, `/etc/ethereum/op-node.conf`, `/etc/ethereum/op-geth.conf`) to understand the available settings and potentially customize them.  Configuration options might include:    
     
     *  **P2P Network Settings:**  Adjusting peer limits, network ports, and discovery settings.
     *  **Data Storage Paths:**  Changing the default directories where blockchain data is stored (if you have specific storage requirements, although the default NVMe SSD setup is generally recommended).

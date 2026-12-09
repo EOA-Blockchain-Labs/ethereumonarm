@@ -10,9 +10,9 @@ Node Security
 User account
 ------------
 
-To maintain a minimal and secure environment, the Ethereum on ARM image removes
-the default ``ubuntu`` user and automatically creates a dedicated system account
-called ``ethereum`` during installation. SSH access is enabled by default.
+To maintain a minimal and secure environment, the Ethereum on ARM installer removes
+the other user accounts (their home directories are kept), locks the ``root`` account and
+creates a dedicated account called ``ethereum``. SSH access is enabled by default.
 
 On the first login, the system prompts you to **set a new password** for the
 ``ethereum`` user. This ensures no weak or default credentials remain on the device.
@@ -125,7 +125,7 @@ You can enable rate limiting to protect against brute-force attacks:
 Nginx Proxy
 ~~~~~~~~~~~
 
-The image includes a preconfigured **Nginx reverse proxy** for Ethereum JSON-RPC.
+Ethereum on ARM includes a preconfigured **Nginx reverse proxy** for Ethereum JSON-RPC.
 This proxy terminates HTTPS on port 443 and forwards requests securely to the
 local Execution Layer client (port 8545).
 

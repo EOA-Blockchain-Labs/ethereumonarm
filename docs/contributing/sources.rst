@@ -19,7 +19,7 @@ Ethereum on ARM Repository
       :link: https://github.com/EOA-Blockchain-Labs/ethereumonarm
       :class-card: sd-border-primary
 
-      Source code, packages, and image builders.
+      Source code, packages, installer, and image builders.
       
       +++
       :bdg-primary:`GitHub`
@@ -44,7 +44,8 @@ Repository Structure
    │   ├── l1-clients/          # L1 execution & consensus clients
    │   ├── l2-clients/          # L2 clients (Arbitrum, Optimism, etc.)
    │   └── infra/               # Monitoring, DVT, MEV tools
-   └── image-creation-tool/     # ARM & cloud image builders
+   ├── install.sh               # Installer for Armbian boards
+   └── image-creation-tool/     # Installer playbook, cloud & legacy SBC image builders
 
 Layer 1 Clients
 ---------------

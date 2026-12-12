@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-11 19:13:57 UTC_
+_Last updated: 2026-12-12 17:55:15 UTC_
 
 ## What this report compares
 

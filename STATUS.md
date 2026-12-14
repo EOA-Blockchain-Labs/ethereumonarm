@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-13 17:17:17 UTC_
+_Last updated: 2026-12-14 18:52:52 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-13 17:17:17 UTC_
 ## Summary
 
 - Total packages checked: **27**
-- ✅ Up-to-date: **25** (92.6%)
-- ❌ Outdated: **2** (7.4%)
+- ✅ Up-to-date: **24** (88.9%)
+- ❌ Outdated: **3** (11.1%)
 - ❓ N/A: **0** (0.0%)
 
 ## Infra
@@ -64,5 +64,5 @@ _Last updated: 2026-12-13 17:17:17 UTC_
 
 | Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
 | :------- | :------------------ | :----------------------- | :------: |
-| `bee` | `2.8.3` ([ethersphere/bee](https://github.com/ethersphere/bee)) | `2.8.3` | ✅ Up-to-date |
+| `bee` | `2.8.4` ([ethersphere/bee](https://github.com/ethersphere/bee)) | `2.8.3` | ❌ Outdated |
 | `kubo` | `0.43.2` ([ipfs/kubo](https://github.com/ipfs/kubo)) | `0.43.2` | ✅ Up-to-date |

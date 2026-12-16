@@ -5,7 +5,7 @@
         "ChainSafe/lodestar": "lodestar",
         "status-im/nimbus-eth2": "nimbus",
         "prysmaticlabs/prysm": "prysm",
-        "ConsenSys/teku": "teku"
+        "Consensys-Incorporated/teku": "teku"
     },
     "Layer 1 Execution": {
         "hyperledger/besu": "besu",

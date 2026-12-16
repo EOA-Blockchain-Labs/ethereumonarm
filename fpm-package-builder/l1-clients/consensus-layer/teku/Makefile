@@ -58,15 +58,16 @@ OUTPUTDIR       ?= ../../../packages
 # ----------------------------------------------------------------------
 # Upstream version and source info
 # ----------------------------------------------------------------------
-TEKU_VERSION := $(shell curl -sL https://api.github.com/repos/ConsenSys/teku/releases/latest | jq -r '.name' | tr -d 'v')
+# Since 26.12.0 Teku is no longer published to Cloudsmith (artifacts.consensys.net):
+# binaries are GitHub release assets. The repo moved to Consensys-Incorporated/teku.
+TEKU_REPO_API := https://api.github.com/repos/Consensys-Incorporated/teku
+TEKU_VERSION  ?= $(shell curl -sL $(TEKU_REPO_API)/releases/latest | jq -r '.tag_name // empty' | sed 's/^v//')
 
 TEKU_TARBALL := teku-$(TEKU_VERSION).tar.gz
-TEKU_URL     := https://artifacts.consensys.net/public/teku/raw/names/teku.tar.gz/versions/$(TEKU_VERSION)/$(TEKU_TARBALL)
+TEKU_URL     := https://github.com/Consensys-Incorporated/teku/releases/download/$(TEKU_VERSION)/$(TEKU_TARBALL)
 
-# SHA256 checksum extracted from GitHub release changelog (body field)
-# Format in release notes: "tar.gz ... (sha256: `HASH`)"
-TEKU_RELEASE_BODY := $(shell curl -sL https://api.github.com/repos/ConsenSys/teku/releases/latest | jq -r '.body')
-TEKU_SHA256 := $(shell echo '$(TEKU_RELEASE_BODY)' | grep -oP 'tar\.gz.*?sha256:\s*\`\K[a-f0-9]{64}' | head -1)
+# SHA256 from the GitHub API asset digest (the release notes are never expanded by make or the shell)
+TEKU_SHA256 := $(shell curl -sL $(TEKU_REPO_API)/releases/tags/$(TEKU_VERSION) | jq -r --arg n "$(TEKU_TARBALL)" '.assets[]? | select(.name == $$n) | .digest // empty' | sed 's/^sha256://')
 
 PKG_DEB      := $(OUTPUTDIR)/$(PKG_NAME)_$(TEKU_VERSION)-$(PKG_RELEASE)_$(PKG_ARCH).deb
 PKG_RPM      := $(OUTPUTDIR)/$(PKG_NAME)-$(TEKU_VERSION)-$(PKG_RELEASE).$(PKG_ARCH_RPM).rpm
@@ -134,6 +135,7 @@ prepare: ## Download latest Teku and stage into $(SOURCESDIR)
 	mkdir -p .build $(SOURCESDIR)/usr/bin $(SOURCESDIR)/usr/share/teku/lib
 	wget -q -O ".build/$(TEKU_TARBALL)" "$(TEKU_URL)" || { echo "❌ Download failed: $(TEKU_URL)"; exit 1; };
 	@echo "🔐 Verifying SHA256..."
+	if [[ -z "$(TEKU_SHA256)" ]]; then echo "❌ No SHA256 digest found for $(TEKU_TARBALL) in the GitHub API."; exit 1; fi
 	@echo "$(TEKU_SHA256)  .build/$(TEKU_TARBALL)" | sha256sum -c - || { echo "❌ SHA256 verification FAILED!"; rm -f ".build/$(TEKU_TARBALL)"; exit 1; };
 	
 	@echo "📦 Extracting files..."

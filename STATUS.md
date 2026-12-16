@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-15 22:51:34 UTC_
+_Last updated: 2026-12-16 14:07:14 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-15 22:51:34 UTC_
 ## Summary
 
 - Total packages checked: **27**
-- ✅ Up-to-date: **26** (96.3%)
-- ❌ Outdated: **1** (3.7%)
+- ✅ Up-to-date: **27** (100.0%)
+- ❌ Outdated: **0** (0.0%)
 - ❓ N/A: **0** (0.0%)
 
 ## Infra
@@ -46,7 +46,7 @@ _Last updated: 2026-12-15 22:51:34 UTC_
 | `lodestar` | `2.0.0` ([ChainSafe/lodestar](https://github.com/ChainSafe/lodestar)) | `2.0.0` | ✅ Up-to-date |
 | `nimbus` | `26.12.0` ([status-im/nimbus-eth2](https://github.com/status-im/nimbus-eth2)) | `26.12.0` | ✅ Up-to-date |
 | `prysm` | `7.4.0` ([prysmaticlabs/prysm](https://github.com/prysmaticlabs/prysm)) | `7.4.0` | ✅ Up-to-date |
-| `teku` | `26.11.1` ([ConsenSys/teku](https://github.com/ConsenSys/teku)) | `26.11.1` | ✅ Up-to-date |
+| `teku` | `26.12.0` ([Consensys-Incorporated/teku](https://github.com/Consensys-Incorporated/teku)) | `26.12.0` | ✅ Up-to-date |
 
 ## Layer 1 Execution
 
@@ -64,5 +64,5 @@ _Last updated: 2026-12-15 22:51:34 UTC_
 
 | Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
 | :------- | :------------------ | :----------------------- | :------: |
-| `bee` | `2.8.4` ([ethersphere/bee](https://github.com/ethersphere/bee)) | `2.8.3` | ❌ Outdated |
+| `bee` | `2.8.4` ([ethersphere/bee](https://github.com/ethersphere/bee)) | `2.8.4` | ✅ Up-to-date |
 | `kubo` | `0.43.2` ([ipfs/kubo](https://github.com/ipfs/kubo)) | `0.43.2` | ✅ Up-to-date |

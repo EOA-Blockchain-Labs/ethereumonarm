@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-17 09:30:11 UTC_
+_Last updated: 2026-12-18 09:20:24 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-17 09:30:11 UTC_
 ## Summary
 
 - Total packages checked: **27**
-- ✅ Up-to-date: **26** (96.3%)
-- ❌ Outdated: **1** (3.7%)
+- ✅ Up-to-date: **25** (92.6%)
+- ❌ Outdated: **2** (7.4%)
 - ❓ N/A: **0** (0.0%)
 
 ## Infra
@@ -31,7 +31,7 @@ _Last updated: 2026-12-17 09:30:11 UTC_
 | `dvt-ssv` | `2.5.2` ([ssvlabs/ssv](https://github.com/ssvlabs/ssv)) | `2.5.2` | ✅ Up-to-date |
 | `ethereum-metrics-exporter` | `0.30.0` ([ethpandaops/ethereum-metrics-exporter](https://github.com/ethpandaops/ethereum-metrics-exporter)) | `0.30.0` | ✅ Up-to-date |
 | `ethereum-validator-metrics-exporter` | `0.0.4` ([ethpandaops/ethereum-validator-metrics-exporter](https://github.com/ethpandaops/ethereum-validator-metrics-exporter)) | `0.0.4` | ✅ Up-to-date |
-| `ethstaker-deposit-cli` | `1.3.0` ([eth-educators/ethstaker-deposit-cli](https://github.com/eth-educators/ethstaker-deposit-cli)) | `1.3.0` | ✅ Up-to-date |
+| `ethstaker-deposit-cli` | `1.4.0` ([eth-educators/ethstaker-deposit-cli](https://github.com/eth-educators/ethstaker-deposit-cli)) | `1.3.0` | ❌ Outdated |
 | `mev-boost` | `1.12` ([flashbots/mev-boost](https://github.com/flashbots/mev-boost)) | `1.12` | ✅ Up-to-date |
 | `stakewise-operator` | `5.2.0` ([stakewise/v3-operator](https://github.com/stakewise/v3-operator)) | `5.2.0` | ✅ Up-to-date |
 | `vero` | `1.4.2` ([serenita-org/vero](https://github.com/serenita-org/vero)) | `1.4.2` | ✅ Up-to-date |

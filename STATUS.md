@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-20 09:11:10 UTC_
+_Last updated: 2026-12-21 10:18:45 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-20 09:11:10 UTC_
 ## Summary
 
 - Total packages checked: **27**
-- ✅ Up-to-date: **25** (92.6%)
-- ❌ Outdated: **2** (7.4%)
+- ✅ Up-to-date: **27** (100.0%)
+- ❌ Outdated: **0** (0.0%)
 - ❓ N/A: **0** (0.0%)
 
 ## Infra
@@ -31,7 +31,7 @@ _Last updated: 2026-12-20 09:11:10 UTC_
 | `dvt-ssv` | `2.5.2` ([ssvlabs/ssv](https://github.com/ssvlabs/ssv)) | `2.5.2` | ✅ Up-to-date |
 | `ethereum-metrics-exporter` | `0.30.0` ([ethpandaops/ethereum-metrics-exporter](https://github.com/ethpandaops/ethereum-metrics-exporter)) | `0.30.0` | ✅ Up-to-date |
 | `ethereum-validator-metrics-exporter` | `0.0.4` ([ethpandaops/ethereum-validator-metrics-exporter](https://github.com/ethpandaops/ethereum-validator-metrics-exporter)) | `0.0.4` | ✅ Up-to-date |
-| `ethstaker-deposit-cli` | `1.4.0` ([eth-educators/ethstaker-deposit-cli](https://github.com/eth-educators/ethstaker-deposit-cli)) | `1.3.0` | ❌ Outdated |
+| `ethstaker-deposit-cli` | `1.4.0` ([eth-educators/ethstaker-deposit-cli](https://github.com/eth-educators/ethstaker-deposit-cli)) | `1.4.0` | ✅ Up-to-date |
 | `mev-boost` | `1.12` ([flashbots/mev-boost](https://github.com/flashbots/mev-boost)) | `1.12` | ✅ Up-to-date |
 | `stakewise-operator` | `5.2.0` ([stakewise/v3-operator](https://github.com/stakewise/v3-operator)) | `5.2.0` | ✅ Up-to-date |
 | `vero` | `1.4.2` ([serenita-org/vero](https://github.com/serenita-org/vero)) | `1.4.2` | ✅ Up-to-date |
@@ -52,7 +52,7 @@ _Last updated: 2026-12-20 09:11:10 UTC_
 
 | Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
 | :------- | :------------------ | :----------------------- | :------: |
-| `besu` | `26.12.0` ([hyperledger/besu](https://github.com/hyperledger/besu)) | `26.12.0` | ✅ Up-to-date |
+| `besu` | `26.12.1` ([hyperledger/besu](https://github.com/hyperledger/besu)) | `26.12.1` | ✅ Up-to-date |
 | `erigon` | `3.8.3` ([ledgerwatch/erigon](https://github.com/ledgerwatch/erigon)) | `3.8.3` | ✅ Up-to-date |
 | `ethrex` | `34.0.0` ([lambdaclass/ethrex](https://github.com/lambdaclass/ethrex)) | `34.0.0` | ✅ Up-to-date |
 | `geth` | `1.17.11` ([ethereum/go-ethereum](https://github.com/ethereum/go-ethereum)) | `1.17.11` | ✅ Up-to-date |
@@ -64,5 +64,5 @@ _Last updated: 2026-12-20 09:11:10 UTC_
 
 | Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
 | :------- | :------------------ | :----------------------- | :------: |
-| `bee` | `2.8.5` ([ethersphere/bee](https://github.com/ethersphere/bee)) | `2.8.4` | ❌ Outdated |
+| `bee` | `2.8.5` ([ethersphere/bee](https://github.com/ethersphere/bee)) | `2.8.5` | ✅ Up-to-date |
 | `kubo` | `0.43.2` ([ipfs/kubo](https://github.com/ipfs/kubo)) | `0.43.2` | ✅ Up-to-date |

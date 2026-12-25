@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-24 10:00:04 UTC_
+_Last updated: 2026-12-25 10:05:24 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-24 10:00:04 UTC_
 ## Summary
 
 - Total packages checked: **27**
-- ✅ Up-to-date: **26** (96.3%)
-- ❌ Outdated: **1** (3.7%)
+- ✅ Up-to-date: **23** (85.2%)
+- ❌ Outdated: **4** (14.8%)
 - ❓ N/A: **0** (0.0%)
 
 ## Infra
@@ -33,7 +33,7 @@ _Last updated: 2026-12-24 10:00:04 UTC_
 | `ethereum-validator-metrics-exporter` | `0.0.4` ([ethpandaops/ethereum-validator-metrics-exporter](https://github.com/ethpandaops/ethereum-validator-metrics-exporter)) | `0.0.4` | ✅ Up-to-date |
 | `ethstaker-deposit-cli` | `1.4.0` ([eth-educators/ethstaker-deposit-cli](https://github.com/eth-educators/ethstaker-deposit-cli)) | `1.4.0` | ✅ Up-to-date |
 | `mev-boost` | `1.12` ([flashbots/mev-boost](https://github.com/flashbots/mev-boost)) | `1.12` | ✅ Up-to-date |
-| `stakewise-operator` | `5.2.1` ([stakewise/v3-operator](https://github.com/stakewise/v3-operator)) | `5.2.1` | ✅ Up-to-date |
+| `stakewise-operator` | `5.2.2` ([stakewise/v3-operator](https://github.com/stakewise/v3-operator)) | `5.2.1` | ❌ Outdated |
 | `vero` | `1.4.2` ([serenita-org/vero](https://github.com/serenita-org/vero)) | `1.4.2` | ✅ Up-to-date |
 | `vouch` | `1.13.2` ([attestantio/vouch](https://github.com/attestantio/vouch)) | `1.13.2` | ✅ Up-to-date |
 
@@ -42,7 +42,7 @@ _Last updated: 2026-12-24 10:00:04 UTC_
 | Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
 | :------- | :------------------ | :----------------------- | :------: |
 | `grandine` | `2.0.6` ([grandinetech/grandine](https://github.com/grandinetech/grandine)) | `2.0.6` | ✅ Up-to-date |
-| `lighthouse` | `8.3.3` ([sigp/lighthouse](https://github.com/sigp/lighthouse)) | `8.3.3` | ✅ Up-to-date |
+| `lighthouse` | `9.0.0` ([sigp/lighthouse](https://github.com/sigp/lighthouse)) | `8.3.3` | ❌ Outdated |
 | `lodestar` | `2.0.0` ([ChainSafe/lodestar](https://github.com/ChainSafe/lodestar)) | `2.0.0` | ✅ Up-to-date |
 | `nimbus` | `26.12.0` ([status-im/nimbus-eth2](https://github.com/status-im/nimbus-eth2)) | `26.12.0` | ✅ Up-to-date |
 | `prysm` | `7.4.0` ([prysmaticlabs/prysm](https://github.com/prysmaticlabs/prysm)) | `7.4.0` | ✅ Up-to-date |
@@ -54,7 +54,7 @@ _Last updated: 2026-12-24 10:00:04 UTC_
 | :------- | :------------------ | :----------------------- | :------: |
 | `besu` | `26.12.1` ([hyperledger/besu](https://github.com/hyperledger/besu)) | `26.12.1` | ✅ Up-to-date |
 | `erigon` | `3.9.0` ([ledgerwatch/erigon](https://github.com/ledgerwatch/erigon)) | `3.8.3` | ❌ Outdated |
-| `ethrex` | `34.0.0` ([lambdaclass/ethrex](https://github.com/lambdaclass/ethrex)) | `34.0.0` | ✅ Up-to-date |
+| `ethrex` | `35.0.0` ([lambdaclass/ethrex](https://github.com/lambdaclass/ethrex)) | `34.0.0` | ❌ Outdated |
 | `geth` | `1.17.12` ([ethereum/go-ethereum](https://github.com/ethereum/go-ethereum)) | `1.17.12` | ✅ Up-to-date |
 | `nethermind` | `2.3.0` ([NethermindEth/nethermind](https://github.com/NethermindEth/nethermind)) | `2.3.0` | ✅ Up-to-date |
 | `nimbus-ec` | `0.4.5` ([status-im/nimbus-eth1](https://github.com/status-im/nimbus-eth1)) | `0.4.5` | ✅ Up-to-date |

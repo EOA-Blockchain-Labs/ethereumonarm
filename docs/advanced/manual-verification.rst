@@ -125,6 +125,10 @@ The below table lists the verification method used for each package in our build
      - L1 Consensus
      - SHA256
      - GitHub API digest
+   * - **Ethlambda**
+     - L1 Consensus
+     - SHA256
+     - GitHub API digest
    * - **Teku**
      - L1 Consensus
      - SHA256

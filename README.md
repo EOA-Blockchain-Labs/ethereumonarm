@@ -38,6 +38,7 @@ We support a wide range of Ethereum software, all packaged as standard `.deb` fi
 
 | Client | Repository |
 | :--- | :--- |
+| **Ethlambda** | [lambdaclass/ethlambda](https://github.com/lambdaclass/ethlambda) |
 | **Grandine** | [grandinetech/grandine](https://github.com/grandinetech/grandine) |
 | **Lighthouse** | [sigp/lighthouse](https://github.com/sigp/lighthouse) |
 | **Lodestar** | [ChainSafe/lodestar](https://github.com/ChainSafe/lodestar) |

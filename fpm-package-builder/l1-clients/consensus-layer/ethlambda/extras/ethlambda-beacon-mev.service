@@ -1,0 +1,22 @@
+[Unit]
+Description=Ethlambda Beacon chain daemon (mev)
+# Waits for a full network connection
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/ethereum/ethlambda-beacon-mev.conf
+# Advertise ADVERTISE_IP, or the public IPv4 detected at start; if detection
+# fails the flag is left out and ethlambda reuses the last recorded address.
+ExecStart=/bin/bash -c 'IP="$${ADVERTISE_IP:-$$(curl -4 -s --max-time 10 https://ifconfig.me)}"; exec /usr/bin/ethlambda beacon ${ARGS} $${IP:+--discovery.advertise-ip "$$IP"}'
+Restart=on-failure
+RestartSec=5
+TimeoutStopSec=60
+User=ethereum
+SyslogIdentifier=ethlambda-beacon-mev
+# Increased resource limits
+LimitNOFILE=65536
+LimitNPROC=65536
+
+[Install]
+WantedBy=multi-user.target

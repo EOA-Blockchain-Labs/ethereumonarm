@@ -370,6 +370,11 @@ Browse all available packages organized by category. Click any package to view i
                   
                   :doc:`grandine </packages/l1/grandine>`
 
+               .. grid-item::
+                  :columns: 6
+                  
+                  :doc:`ethlambda </packages/l1/ethlambda>`
+
    .. tab-item:: 🌐 L2 Clients
       
       .. grid:: 2 2 3 4

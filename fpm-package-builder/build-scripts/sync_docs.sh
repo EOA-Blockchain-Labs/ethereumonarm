@@ -69,6 +69,7 @@ declare -a PACKAGE_MAPPINGS=(
   "l1/reth.rst|l1-clients/execution-layer/reth/sources/usr/share/doc/reth/README.Debian"
 
   # L1 Consensus Layer
+  "l1/ethlambda.rst|l1-clients/consensus-layer/ethlambda/sources/usr/share/doc/ethlambda/README.Debian"
   "l1/grandine.rst|l1-clients/consensus-layer/grandine/sources/usr/share/doc/grandine/README.Debian"
   "l1/lighthouse.rst|l1-clients/consensus-layer/lighthouse/sources/usr/share/doc/lighthouse/README.Debian"
   "l1/lodestar.rst|l1-clients/consensus-layer/lodestar/sources/usr/share/doc/lodestar/README.Debian"

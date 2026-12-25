@@ -1,5 +1,6 @@
 {
     "Layer 1 Consensus": {
+        "lambdaclass/ethlambda": "ethlambda",
         "grandinetech/grandine": "grandine",
         "sigp/lighthouse": "lighthouse",
         "ChainSafe/lodestar": "lodestar",

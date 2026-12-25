@@ -1,0 +1,20 @@
+[Unit]
+Description=Ethlambda Validator client daemon (mev)
+# Waits for a full network connection
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+EnvironmentFile=/etc/ethereum/ethlambda-validator-mev.conf
+ExecStart=/usr/bin/ethlambda validator $ARGS
+# This policy will auto-retry if the beacon isn't ready
+Restart=on-failure
+RestartSec=5
+User=ethereum
+SyslogIdentifier=ethlambda-validator-mev
+# Increased resource limits
+LimitNOFILE=65536
+LimitNPROC=65536
+
+[Install]
+WantedBy=multi-user.target

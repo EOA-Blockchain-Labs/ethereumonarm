@@ -172,6 +172,8 @@ Standard service names for common clients:
 +----------------+--------------------------+------------------------------------------+
 | **Grandine**   | ``grandine-beacon``      | ``/etc/ethereum/grandine-beacon.conf``   |
 +----------------+--------------------------+------------------------------------------+
+| **Ethlambda**  | ``ethlambda-beacon``     | ``/etc/ethereum/ethlambda-beacon.conf``  |
++----------------+--------------------------+------------------------------------------+
 
 Need More Help?
 ---------------

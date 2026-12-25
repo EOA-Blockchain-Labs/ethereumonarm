@@ -92,6 +92,7 @@ Ethereum on ARM supports the main Consensus Layer clients available.
 .. _consensys.net: https://consensys.net/knowledge-base/ethereum-2/teku/
 .. _lodestar.chainsafe.io: https://lodestar.chainsafe.io/
 .. _grandine.io: https://grandine.io/
+.. _ethlambda.xyz: https://ethlambda.xyz/
 .. _vouch.io: https://vouch.io/
 
 .. csv-table::
@@ -103,6 +104,7 @@ Ethereum on ARM supports the main Consensus Layer clients available.
    `Teku`, `Yes`, `Java`, consensys.net_
    `Lodestar`, `Yes`, `Typescript`, lodestar.chainsafe.io_
    `Grandine`, `Yes`, `Rust`, grandine.io_
+   `Ethlambda`, `Yes`, `Rust`, ethlambda.xyz_
    `Vouch`, `Yes`, `Go`, vouch.io_
 
 **Rust-based:**

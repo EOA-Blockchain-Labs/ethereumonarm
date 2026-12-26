@@ -125,6 +125,7 @@ ethereum_packages:
   - erigon
   - ethstaker-deposit-cli
   - ethereumonarm-utils
+  - ethlambda
   - ethrex
   - fuel-network
   - geth

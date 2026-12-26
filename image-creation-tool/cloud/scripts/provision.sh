@@ -43,6 +43,7 @@ ETHEREUM_PACKAGES=(
   "erigon"
   "ethstaker-deposit-cli"
   "ethereumonarm-utils"
+  "ethlambda"
   "ethrex"
   "fuel-network"
   "geth"

@@ -1,6 +1,6 @@
 # Ethereum on ARM Package Status
 
-_Last updated: 2026-12-30 10:28:52 UTC_
+_Last updated: 2026-12-31 10:28:26 UTC_
 
 ## What this report compares
 
@@ -16,8 +16,8 @@ _Last updated: 2026-12-30 10:28:52 UTC_
 ## Summary
 
 - Total packages checked: **28**
-- ✅ Up-to-date: **26** (92.9%)
-- ❌ Outdated: **2** (7.1%)
+- ✅ Up-to-date: **24** (85.7%)
+- ❌ Outdated: **4** (14.3%)
 - ❓ N/A: **0** (0.0%)
 
 ## Infra
@@ -27,7 +27,7 @@ _Last updated: 2026-12-30 10:28:52 UTC_
 | `commit-boost` | `0.11.1` ([Commit-Boost/commit-boost-client](https://github.com/Commit-Boost/commit-boost-client)) | `0.11.1` | ✅ Up-to-date |
 | `dirk` | `1.2.1` ([attestantio/dirk](https://github.com/attestantio/dirk)) | `1.2.1` | ✅ Up-to-date |
 | `dvt-anchor` | `1.4.1` ([sigp/anchor](https://github.com/sigp/anchor)) | `1.4.1` | ✅ Up-to-date |
-| `dvt-obol` | `1.11.5` ([ObolNetwork/charon](https://github.com/ObolNetwork/charon)) | `1.11.5` | ✅ Up-to-date |
+| `dvt-obol` | `2.0.0` ([ObolNetwork/charon](https://github.com/ObolNetwork/charon)) | `1.11.5` | ❌ Outdated |
 | `dvt-ssv` | `2.5.2` ([ssvlabs/ssv](https://github.com/ssvlabs/ssv)) | `2.5.2` | ✅ Up-to-date |
 | `ethereum-metrics-exporter` | `0.30.0` ([ethpandaops/ethereum-metrics-exporter](https://github.com/ethpandaops/ethereum-metrics-exporter)) | `0.30.0` | ✅ Up-to-date |
 | `ethereum-validator-metrics-exporter` | `0.0.4` ([ethpandaops/ethereum-validator-metrics-exporter](https://github.com/ethpandaops/ethereum-validator-metrics-exporter)) | `0.0.4` | ✅ Up-to-date |
@@ -42,7 +42,7 @@ _Last updated: 2026-12-30 10:28:52 UTC_
 | Package | GitHub (Upstream) | Repo (Ethereum on ARM) | Status |
 | :------- | :------------------ | :----------------------- | :------: |
 | `ethlambda` | `3.0.0` ([lambdaclass/ethlambda](https://github.com/lambdaclass/ethlambda)) | `2.0.1` | ❌ Outdated |
-| `grandine` | `2.0.6` ([grandinetech/grandine](https://github.com/grandinetech/grandine)) | `2.0.6` | ✅ Up-to-date |
+| `grandine` | `3.0.0` ([grandinetech/grandine](https://github.com/grandinetech/grandine)) | `2.0.6` | ❌ Outdated |
 | `lighthouse` | `9.0.0` ([sigp/lighthouse](https://github.com/sigp/lighthouse)) | `9.0.0` | ✅ Up-to-date |
 | `lodestar` | `2.1.1` ([ChainSafe/lodestar](https://github.com/ChainSafe/lodestar)) | `2.1.1` | ✅ Up-to-date |
 | `nimbus` | `26.12.1` ([status-im/nimbus-eth2](https://github.com/status-im/nimbus-eth2)) | `26.12.1` | ✅ Up-to-date |
